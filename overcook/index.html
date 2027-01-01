@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>私廚餐桌</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Serif+TC:wght@900&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --cloth:#c3223a; --cloth-deep:#9c1730; --paper:#ffffff; --blush:#ffeceb; --line:#f1cfcd;
+  --yolk:#ffc72c; --yolk-deep:#e9a900; --ink:#2b1115; --soft:#74474a; --leaf:#2f7a3d;
+  --round:'Huninn','PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif;
+  --text:'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--text);overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,p,ul,figure{margin:0}
+ul{padding:0;list-style:none}
+h1,h2,h3,.name,button,.btn,nav{font-family:var(--round)}
+h1{font-size:clamp(38px,7vw,56px);line-height:1.08;font-weight:400}
+h2{font-size:28px;line-height:1.2;font-weight:400}
+button,input,textarea,select{font-size:16px;color:inherit}
+input,textarea,select{font-family:var(--text);width:100%;min-height:46px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:#fff}
+textarea{resize:vertical;line-height:1.6}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+.in{width:min(1180px,100% - 32px);margin-inline:auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 20px;border:0;border-radius:999px;background:var(--yolk);color:var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#ffd65f}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:#4a2329}
+.btn.line{background:#fff;box-shadow:inset 0 0 0 2px var(--line)}
+.btn.line:hover{background:var(--blush)}
+.btn.small{min-height:44px;padding:6px 14px;font-size:15px}
+.btn.icon{width:44px;padding:0}
+.btn.warn{color:#a4122c}
+
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--ink);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(620px,100%)}
+nav button{position:relative;border:0;background:none;color:#f5dcdc;min-height:64px;padding:8px 4px;cursor:pointer;font-size:16px}
+nav button[aria-current=page]{color:var(--yolk)}
+nav button[aria-current=page]::after{content:'';position:absolute;left:28%;right:28%;top:0;height:4px;border-radius:0 0 4px 4px;background:var(--yolk)}
+nav :focus-visible{outline-color:var(--yolk);outline-offset:-4px}
+
+.cloth{overflow:hidden;background-color:var(--cloth);color:#fff;padding-block:clamp(26px,4vw,48px) clamp(34px,5vw,60px);
+  background-image:linear-gradient(90deg,transparent 50%,rgba(255,255,255,.065) 50%),linear-gradient(transparent 50%,rgba(255,255,255,.065) 50%);background-size:64px 64px}
+.cloth.low{padding-block:clamp(24px,3vw,38px)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 28px}
+.head p{font-size:17px}
+.stale{margin-top:14px;padding:10px 16px;border-radius:12px;background:var(--cloth-deep)}
+.plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px;margin-top:26px}
+.plates li{display:flex;flex-direction:column;align-items:center;text-align:center}
+.pic{width:100%;max-width:290px;aspect-ratio:1;display:grid;place-items:center}
+.pic svg,.pic img{display:block;width:100%;height:100%;filter:drop-shadow(0 12px 9px rgba(60,0,12,.42))}
+.pic img{border-radius:50%;object-fit:cover;border:7px solid #fff}
+.pic .wait{width:86%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 14px #f6e6e5,0 12px 14px rgba(60,0,12,.35)}
+.name{font-size:23px;line-height:1.25;margin-top:12px}
+.note{font-size:15px;line-height:1.45;margin-top:3px;text-wrap:balance}
+.plates .btn{margin-top:12px}
+.count{font-size:15px;margin-top:8px;min-height:24px}
+.plates .off .pic{opacity:.45;filter:grayscale(1)}
+.offtag{margin-top:12px;min-height:46px;display:grid;place-items:center;padding:0 18px;border-radius:999px;background:var(--cloth-deep)}
+.btn.on{background:#fff}
+.empty{padding:36px 20px;text-align:center;font-size:17px}
+.cloth .empty{margin-top:24px;border-radius:18px;background:var(--cloth-deep)}
+
+.band{padding-block:clamp(28px,4vw,48px)}
+.board{margin-top:14px}
+.board li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 14px;padding:14px 0;border-top:2px solid var(--blush)}
+.board li:first-child{border-top:0}
+.board .what{font-family:var(--round);font-size:20px;line-height:1.35;overflow-wrap:anywhere}
+.board .sub{color:var(--soft);font-size:15px}
+.bowls{display:flex;flex-wrap:wrap;gap:2px 4px;align-items:center;justify-content:flex-end;font-family:var(--round);font-size:18px}
+.bowls svg{width:26px;height:22px}
+.pill{display:inline-block;padding:2px 12px;border-radius:999px;font-size:15px;background:var(--blush);color:#7c1526}
+.pill.ok{background:var(--yolk);color:var(--ink)}
+.pill.done{background:var(--leaf);color:#fff}
+.pill.no{background:#ece4e4;color:#4c3638}
+.right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+
+.wish{background:var(--yolk)}
+.wish form{display:grid;gap:12px;margin-top:16px}
+.wish label,.field>label,.field>span{display:block;font-size:15px;margin-bottom:5px}
+.wish input{border-color:transparent}
+.hint{font-size:15px;color:var(--soft)}
+.wish .hint{color:#4b3206}
+
+.shop{columns:1;margin-top:8px}
+.shop li{break-inside:avoid}
+.shop label{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:60px;padding:8px 0;border-bottom:2px solid var(--blush);cursor:pointer}
+.shop input{appearance:none;-webkit-appearance:none;width:30px;height:30px;min-height:0;padding:0;border:2px solid var(--cloth);border-radius:9px;display:grid;place-items:center;cursor:pointer}
+.shop input:checked{background:var(--cloth)}
+.shop input:checked::after{content:'';width:14px;height:7px;border:solid #fff;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+.shop b{font-family:var(--round);font-weight:400;font-size:20px;line-height:1.3;display:block}
+.shop small{font-size:14px;color:var(--soft)}
+.shop .qty{font-size:17px;text-align:right}
+.shop .got b,.shop .got .qty{text-decoration:line-through;color:#8a6a6c}
+
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.cards{margin-top:14px}
+.cards>li{padding:16px 0;border-top:2px solid var(--blush)}
+.cards>li:first-child{border-top:0}
+.dish{display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 14px;align-items:center}
+.dish{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.dish .pic{width:76px;pointer-events:none}
+.dish.lift{position:relative;z-index:3;cursor:grabbing;background:#fff;border-color:transparent;border-radius:16px;box-shadow:0 14px 30px rgba(60,0,12,.3);padding-inline:12px}
+.sorting .dish .tools{display:none}
+.sorting .dish{padding-block:10px}
+.dish .pic svg,.dish .pic img{filter:drop-shadow(0 3px 3px rgba(60,0,12,.3))}
+.dish .pic img{border-width:3px;box-shadow:0 0 0 1px var(--line)}
+.dish .pic .wait{box-shadow:inset 0 0 0 7px #f6e6e5,0 0 0 1px var(--line)}
+.dish .name{margin:0;font-size:21px}
+.dish .tools{grid-column:1/-1;display:grid;gap:8px;margin-top:8px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:999px;background:var(--blush);padding:3px;font-family:var(--round)}
+.seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.seg button{border:0;background:none;border-radius:999px;min-height:42px;padding:4px 6px;cursor:pointer;font-size:15px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--cloth);color:#fff}
+.owner-knock{display:grid;gap:10px}
+.addrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin-top:14px}
+.addrow>input{grid-column:1/-1}
+.step{display:inline-grid;grid-template-columns:44px 54px 44px auto;height:48px;border:2px solid var(--line);border-radius:999px;background:#fff;overflow:hidden;vertical-align:middle;flex:none;min-width:max-content}
+.step button{border:0;background:none;padding:0;cursor:pointer;font-size:24px;line-height:1}
+.step button:active{background:var(--blush)}
+.step input{min-height:0;height:100%;padding:0;border:0;border-radius:0;background:none;text-align:center;font-family:var(--round);font-size:19px}
+.step input::placeholder{font-size:15px;color:var(--soft)}
+.step .unit{min-width:60px;padding:0 13px;border-left:2px solid var(--line);font-size:16px;white-space:nowrap}
+.step .unit::after{content:'';display:inline-block;width:6px;height:6px;margin-left:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
+.step :focus-visible{outline-offset:-4px;border-radius:12px}
+.ice li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:14px 0;border-top:2px solid var(--blush)}
+.ice li:first-child{border-top:0}
+.ice b{font-family:var(--round);font-weight:400;font-size:20px;margin-right:4px}
+.ice .amt{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ice .use{text-align:right}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.chips button{border:0;border-radius:14px;min-height:48px;padding:4px;background:var(--blush);cursor:pointer;font-size:17px}
+.chips button[aria-pressed=true]{background:var(--cloth);color:#fff}
+.tick{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.tick input{width:22px;height:22px;min-height:0;padding:0;accent-color:var(--cloth)}
+.line-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:6px 0;border-top:2px solid var(--blush)}
+.group h3{font-size:18px;font-weight:400;margin:18px 0 6px;color:var(--cloth)}
+details{margin-top:14px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-family:var(--round);font-size:17px;text-decoration:underline;text-underline-offset:4px}
+.blush{background:var(--blush)}
+.blush .cards>li,.blush .line-item{border-color:var(--line)}
+.blush .seg{background:#fff}
+
+dialog{width:min(560px,100% - 24px);max-height:calc(100% - 24px);border:0;border-radius:22px;padding:22px;color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(43,17,21,.62)}
+dialog form{display:grid;gap:14px}
+dialog .foot{display:flex;justify-content:flex-end;gap:8px;position:sticky;bottom:-22px;margin:0 -22px -22px;padding:14px 22px 18px;background:#fff}
+.shot{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
+.shot .pic{width:150px;background:var(--cloth);border-radius:16px;padding:8px}
+.shot .pic .wait{width:100%}
+.stack{display:grid;gap:8px}
+.file{position:relative;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+.file:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9;width:max-content;max-width:calc(100% - 32px);padding:12px 20px;border-radius:999px;background:var(--ink);color:#fff;box-shadow:0 8px 24px rgba(43,17,21,.35)}
+#toast.bad{background:#fff;color:#a4122c;box-shadow:0 0 0 2px #a4122c,0 8px 24px rgba(43,17,21,.35)}
+#toast:empty{display:none}
+.tap svg{animation:tap .34s ease-out}
+@keyframes tap{30%{transform:rotate(-13deg) translateY(-3px)}65%{transform:rotate(9deg)}}
+
+.rank{display:inline-block;padding:0 10px;border-radius:8px;font:italic 700 16px/1.65 var(--round);letter-spacing:.03em;color:#fff;background:#6d5a5c;vertical-align:middle}
+.rank.R{background:#2d6f93}
+.rank.SR{background:#7b3fa6}
+.rank.SSR{color:var(--ink);background:linear-gradient(100deg,#ffd84d,#ffb300 38%,#fffbe0 50%,#ffb300 62%,#ffd84d) 0/260% 100%;animation:sheen 2.6s linear infinite}
+.hold{position:relative;width:100%;max-width:290px}
+.hold .pic{position:relative}
+.hold .rank{position:absolute;top:1%;right:0;font-size:20px;box-shadow:0 0 0 3px #fff,0 5px 10px rgba(60,0,12,.45)}
+.halo-on{--rim:#ffe36b;--deep:#ff9a1f;--glow:rgba(255,196,50,.85);aspect-ratio:1;display:grid;place-items:center}
+.halo-on.SR{--rim:#f0a8ff;--deep:#a24bff;--glow:rgba(205,100,255,.9)}
+.halo-on.R{--rim:#8af2ff;--deep:#1fa8ea;--glow:rgba(70,205,245,.85)}
+.halo-on .pic{width:91%}
+.halo-on::before{content:'';position:absolute;inset:1.5%;border-radius:50%;background:conic-gradient(var(--rim),var(--deep) 16%,var(--rim) 34%,#fff 41%,var(--rim) 48%,var(--deep) 68%,var(--rim) 84%,#fff 91%,var(--rim));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));animation:spin 7s linear infinite}
+.halo-on::after{content:'';position:absolute;inset:2%;border-radius:50%;box-shadow:0 0 9px 2px var(--glow),0 0 24px 3px var(--glow),inset 0 0 8px 1px var(--glow);animation:glow 2.4s ease-in-out infinite alternate}
+.halo-on .sigil{position:absolute;inset:-1.5%;width:103%;height:103%;overflow:visible;fill:none;stroke:var(--rim);stroke-width:.9;pointer-events:none;animation:spin 40s linear infinite reverse}
+.halo-on .gloss{position:absolute;inset:5%;border-radius:50%;pointer-events:none;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.5) 50%,transparent 58%) 170% 0/280% 100% no-repeat;animation:sweep 4.2s ease-in-out infinite}
+li:nth-child(even) .gloss{animation-delay:.7s}
+.spark{position:absolute;width:24px;height:24px;background:#fff;clip-path:polygon(50% 0,55% 45%,100% 50%,55% 55%,50% 100%,45% 55%,0 50%,45% 45%);animation:twinkle 1.9s ease-in-out infinite}
+.spark:nth-of-type(1){left:0;top:15%}
+.spark:nth-of-type(2){right:-1%;bottom:17%;width:30px;height:30px;animation-delay:.6s}
+.spark:nth-of-type(3){left:14%;bottom:1%;width:18px;height:18px;animation-delay:1.2s}
+.rates{margin-top:12px}
+.rates li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px 14px;align-items:center;padding:16px 0;border-top:2px solid var(--line)}
+.rates li:first-child{border-top:0}
+.rates .pic{width:64px}
+.rates .pic svg,.rates .pic img{filter:drop-shadow(0 3px 3px rgba(60,0,12,.3))}
+.rates .pic img{border-width:3px}
+.rates .name{margin:0;font-size:21px}
+.ranks{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ranks button{border:0;border-radius:14px;min-height:62px;padding:6px 2px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);cursor:pointer;color:#5b494b}
+.ranks b{display:block;font:italic 700 23px/1.15 var(--round);letter-spacing:.02em}
+.ranks span{font-size:14px;line-height:1.3}
+.ranks .R{color:#215a7a}
+.ranks .SR{color:#6d3396}
+.ranks .SSR{color:#8a5300}
+.ranks button:active{transform:translateY(1px)}
+.ranks [aria-pressed=true]{color:#fff;box-shadow:none;background:#6d5a5c}
+.ranks .R[aria-pressed=true]{background:#2d6f93}
+.ranks .SR[aria-pressed=true]{background:#7b3fa6}
+.ranks .SSR[aria-pressed=true]{color:var(--ink);background:linear-gradient(100deg,#ffd84d,#ffb300 38%,#fffbe0 50%,#ffb300 62%,#ffd84d) 0/260% 100%;animation:sheen 2.6s linear infinite}
+#win{position:fixed;inset:0;z-index:20;overflow:hidden;color:#fff;text-align:center;cursor:pointer;--u:min(1vw,.56vh);animation:fade .15s ease-out}
+#win.bye{opacity:0;transition:opacity .3s}
+#win .scene{position:absolute;left:50%;top:50%;width:calc(100*var(--u));height:calc(178*var(--u));margin:calc(-89*var(--u)) 0 0 calc(-50*var(--u))}
+#win .scene>*{position:absolute}
+#win .scene>.draw{inset:0;width:100%;height:100%;overflow:visible}
+#win .pic{left:18%;top:calc(66*var(--u));width:64%;max-width:none}
+#win .word{left:-20%;width:140%;top:calc(8*var(--u));font:italic 700 calc(38*var(--u))/1.1 var(--round);letter-spacing:-.02em;color:transparent;-webkit-background-clip:text;background-clip:text;background-size:220% 100%}
+#win .name{left:-20%;width:140%;margin:0;font-size:calc(9*var(--u));line-height:1.3;text-shadow:0 .06em .2em rgba(60,20,0,.7),0 0 .5em rgba(60,20,0,.5)}
+#win .flash{position:absolute;inset:0;background:#fffbe0;opacity:0;pointer-events:none}
+#win i{position:absolute;opacity:0}
+
+/* SSR：盤子在桌上放光，金光四射，浮出「美味」 */
+#win.SSR{background:radial-gradient(circle at 50% 56%,#ffe88a,#eeb02a 28%,#a9640f 62%,#5b2e07)}
+#win.SSR .dim{position:absolute;inset:0;background:#2a1202;opacity:0;animation:undim .9s ease-in both}
+#win .beams{left:50%;top:calc(98*var(--u));width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;background:conic-gradient(from -5deg,transparent 0,#fffce0 1deg 10deg,transparent 11deg 27deg,#fffbd2 28deg 40deg,transparent 41deg 55deg,#fff7bd 56deg 64deg,transparent 65deg 79deg,#fffbd2 80deg 92deg,transparent 93deg 112deg,#fff7bd 113deg 119deg,transparent 120deg 141deg,#fffbd2 142deg 152deg,transparent 153deg 176deg,#fff7bd 177deg 183deg,transparent 184deg 209deg,#fffbd2 210deg 220deg,transparent 221deg 243deg,#fff7bd 244deg 250deg,transparent 251deg 270deg,#fffbd2 271deg 283deg,transparent 284deg 298deg,#fff7bd 299deg 307deg,transparent 308deg 322deg,#fffbd2 323deg 335deg,transparent 336deg);-webkit-mask:radial-gradient(circle,#000 8%,rgba(0,0,0,.72) 26%,rgba(0,0,0,.35) 46%);mask:radial-gradient(circle,#000 8%,rgba(0,0,0,.72) 26%,rgba(0,0,0,.35) 46%);animation:open .55s .6s cubic-bezier(.1,.8,.3,1) both,sway 5s ease-in-out infinite alternate}
+#win .core{left:-15%;top:calc(33*var(--u));width:130%;height:calc(130*var(--u));border-radius:50%;background:radial-gradient(circle,#fff 0 24%,rgba(255,250,200,.9) 38%,rgba(255,226,110,.45) 54%,transparent 70%);animation:dawn 1.15s .15s both,throb 1.1s 1.2s ease-in-out infinite alternate}
+#win .blaze{opacity:0;animation:blaze 1.9s both}
+#win.SSR .pic{animation:serve 1.75s cubic-bezier(.3,0,.25,1) both}
+#win.SSR .flash{animation:flash .8s .58s ease-out}
+#win .yum{left:-20%;width:140%;top:calc(13*var(--u));margin:0;font:900 calc(37*var(--u))/1 'Noto Serif TC','Songti TC','PMingLiU',serif;color:#fffff6;text-shadow:0 0 .03em #ffd21f,.02em .02em .02em #f0a000,-.02em -.02em .02em #ffc414,.02em -.02em .02em #ffc414,-.02em .02em .02em #f0a000,0 0 .12em #ffb300,0 0 .3em rgba(196,92,0,.9),0 .03em .5em rgba(120,48,0,.75)}
+#win .yum b{display:inline-block;font-weight:900;margin:0 .02em;animation:stamp .42s 1.3s cubic-bezier(.2,1.1,.4,1) both}
+#win .yum b+b{animation-delay:1.55s}
+#win .yum span{display:block;margin-top:.12em;font-size:.33em;letter-spacing:.05em;animation:rise .45s 1.95s ease-out both}
+#win.SSR .name{top:calc(136*var(--u));animation:rise .4s 2.2s ease-out both}
+#win .name .rank{font-size:.8em;margin-right:.35em;vertical-align:.06em;box-shadow:0 0 0 2px #fff,0 0 .8em #ffcf3f;text-shadow:none}
+#win.SSR i{left:50%;top:calc(98*var(--u));width:var(--s);height:var(--s);margin:calc(var(--s)/-2);background:var(--c);clip-path:polygon(50% 0,56% 44%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 44%);animation:burst 2s var(--d) cubic-bezier(.1,.7,.3,1) infinite}
+
+/* SR：從上往下看圓桌，一開始只有金光，金線越轉越粗變成光流，最後光爆開菜才出現 */
+#win.SR{background:radial-gradient(circle at 50% 50%,#b06a3f,#7c412a 45%,#43211a)}
+#win .gild{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,226,120,.75),rgba(255,176,40,.42) 42%,rgba(150,70,10,.15) 80%);animation:gild 1.9s .5s ease-in both}
+#win .glint{left:10%;top:calc(52*var(--u));width:80%;height:calc(80*var(--u));border-radius:50%;background:radial-gradient(circle,#fff 34%,rgba(255,240,165,.9) 50%,rgba(255,206,80,.35) 62%,transparent 70%);animation:gather 2.4s .1s ease-in-out both,throb .9s 2.5s ease-in-out infinite alternate}
+#win .unveil{opacity:0;animation:unveil 1s 2.05s ease-out both}
+#win .vortex{left:50%;top:calc(92*var(--u));width:calc(250*var(--u));height:calc(250*var(--u));margin:calc(-125*var(--u)) 0 0 calc(-125*var(--u));scale:1 .9}
+#win .vortex canvas{will-change:transform;position:absolute;inset:0;width:100%;height:100%}
+#win .vortex .thread{animation:spin 1.5s linear infinite,kindle .7s .2s ease-out both}
+#win .vortex .stream{animation:spin 2.6s linear infinite,surge 1.3s .85s cubic-bezier(.3,.1,.3,1) both}
+#win .vortex .stream+.stream{animation-duration:4.3s,1.5s;animation-delay:0s,1.25s}
+#win.SR .pic{left:23%;top:calc(65*var(--u));width:54%;animation:present .75s 2.2s cubic-bezier(.2,.9,.3,1) both,throb 1.2s 3s ease-in-out infinite alternate}
+#win.SR .word{top:calc(3*var(--u));background-image:linear-gradient(100deg,#8a2fe0,#c77bff 24%,#fff 40%,#a63bf0 58%,#e39bff 76%,#8a2fe0);filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 3px 4px rgba(90,20,90,.7));animation:stamp .45s 2.75s cubic-bezier(.2,1.2,.4,1) both,sheen 1.5s 3.2s ease-in-out}
+#win.SR .name{top:calc(141*var(--u));text-shadow:0 0 .12em #7a3c08,0 0 .2em #7a3c08,0 0 .5em rgba(110,50,0,.95),0 0 .9em rgba(110,50,0,.8);animation:rise .4s 3.1s ease-out both}
+#win.SR .flash{animation:flash .7s 2.05s ease-out}
+#win.SR i{left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,rgba(255,252,225,.5) 0 55%,rgba(255,246,190,.85) 66%,transparent 71%);animation:bokeh var(--t) var(--d) ease-in-out infinite}
+
+/* R：菜刀連切，切片一片片飛過來，一刀收尾後上菜 */
+#win.R{background:linear-gradient(#1f7fd0,#58b4ee 52%,#b9e6ff)}
+#win .lines{position:absolute;left:50%;top:50%;width:200vmax;height:200vmax;margin:-100vmax 0 0 -100vmax;background:repeating-conic-gradient(rgba(255,255,255,.75) 0 .7deg,transparent .9deg 5deg,rgba(255,255,255,.5) 5.1deg 5.5deg,transparent 5.7deg 8.2deg);-webkit-mask:radial-gradient(circle,transparent 15%,#000 34%);mask:radial-gradient(circle,transparent 15%,#000 34%);opacity:.55;animation:jitter .28s steps(2) infinite}
+#win .kitchen{animation:leave .4s 1.62s ease-in both}
+#win .kitchen svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#win .knife{opacity:var(--o);will-change:transform;animation:chop .18s var(--d) ease-in-out 9 alternate}
+#win .slice{left:-6%;top:calc(56*var(--u));width:78%;opacity:0;will-change:transform,opacity;animation:fling .85s var(--d) cubic-bezier(.45,.2,.75,.7) both}
+#win .slash{position:absolute;left:50%;top:50%;width:240vmax;height:9vmin;margin:-4.5vmin 0 0 -120vmax;background:linear-gradient(rgba(255,255,255,0),#fff 30% 70%,rgba(255,255,255,0));clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);opacity:0;rotate:-38deg;animation:slash .45s 1.52s ease-out both}
+#win.R .flash{background:#fff;animation:flash .5s 1.6s ease-out}
+#win.R .pic{animation:prize .5s 1.68s cubic-bezier(.2,1.35,.4,1) both}
+#win .ring{left:50%;top:calc(98*var(--u));width:24%;margin:calc(-12*var(--u));opacity:0;animation:spray 1.5s var(--d) cubic-bezier(.1,.75,.35,1) both}
+#win.R .word{top:calc(17*var(--u));font-size:calc(44*var(--u));background-image:linear-gradient(100deg,#fff,#bfeaff 26%,#fff 42%,#7fd2ff 60%,#fff);filter:drop-shadow(0 0 1.5px #0b4c86) drop-shadow(0 3px 4px rgba(5,50,100,.75));animation:stamp .4s 1.85s cubic-bezier(.2,1.2,.4,1) both,sheen 1.4s 2.2s ease-in-out}
+#win.R .name{top:calc(137*var(--u));text-shadow:0 .06em .2em rgba(0,40,90,.75),0 0 .5em rgba(0,60,120,.6);animation:rise .4s 2.1s ease-out both}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes sheen{from{background-position:130% 0}to{background-position:-130% 0}}
+@keyframes twinkle{0%,100%{transform:scale(.25) rotate(0);opacity:.2}50%{transform:scale(1) rotate(45deg);opacity:1}}
+@keyframes fade{from{opacity:0}}
+@keyframes sweep{0%,45%{background-position:170% 0}85%,100%{background-position:-70% 0}}
+@keyframes glow{from{opacity:.55}}
+@keyframes undim{0%,55%{opacity:.62}100%{opacity:0}}
+@keyframes open{from{scale:0}}
+@keyframes dawn{0%{scale:0;translate:0 calc(29*var(--u))}42%{scale:.5 .34;translate:0 calc(27*var(--u))}100%{scale:1;translate:0 0}}
+@keyframes sway{from{rotate:-7deg}to{rotate:7deg}}
+@keyframes throb{to{scale:1.09}}
+@keyframes blaze{0%,12%{opacity:0;scale:.1;translate:0 calc(29*var(--u))}36%{opacity:1;scale:.7;translate:0 calc(12*var(--u))}52%{opacity:1;scale:1.1;translate:0 0}100%{opacity:0;scale:1.25}}
+@keyframes serve{0%,30%{transform:translateY(calc(29*var(--u))) scale(.74,.24)}66%{transform:translateY(calc(-7*var(--u))) scale(1.07)}100%{transform:none}}
+@keyframes stamp{from{scale:3;opacity:0}}
+@keyframes gild{from{opacity:0}}
+@keyframes kindle{from{opacity:0;scale:.72}}
+@keyframes surge{0%{opacity:0;scale:.55}30%{opacity:1}100%{scale:1}}
+@keyframes present{0%{opacity:0;scale:.3}35%{opacity:1}65%{scale:1.14}100%{opacity:1;scale:1}}
+@keyframes gather{0%{scale:0}28%{scale:.4}42%{scale:.33}58%{scale:.5}72%{scale:.42}90%{scale:1.25}100%{scale:1}}
+@keyframes unveil{0%{opacity:0;scale:.7}25%{opacity:1;scale:1.15}100%{opacity:0;scale:1.35}}
+@keyframes bokeh{0%,100%{opacity:0;transform:translateY(20px) scale(.6)}50%{opacity:.9;transform:translateY(-26px) scale(1)}}
+@keyframes jitter{to{rotate:4deg}}
+@keyframes chop{from{transform:translateY(calc(-24*var(--u)))}to{transform:none}}
+@keyframes leave{to{translate:0 60vh;opacity:0}}
+@keyframes fling{0%{opacity:0;transform:translate(0,0) scale(.15)}6%{opacity:1}45%{transform:translate(-17.3%,-29.3%) scale(.35) rotate(-24deg)}92%{opacity:1}100%{opacity:0;transform:translate(-93.3%,-110%) scale(1.13) rotate(-74deg)}}
+@keyframes slash{0%{opacity:1;scale:0 1}40%{opacity:1;scale:1 1}100%{opacity:0;scale:1 .1}}
+@keyframes spray{0%{opacity:0;transform:rotate(var(--a)) translateX(0) scale(.4)}12%{opacity:1}70%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--far)) scale(1.25) rotate(160deg)}}
+@keyframes flash{0%{opacity:0}18%{opacity:.95}100%{opacity:0}}
+@keyframes prize{from{transform:scale(0) rotate(-220deg)}}
+@keyframes rise{from{transform:translateY(18px);opacity:0}}
+@keyframes burst{0%{opacity:0;transform:rotate(var(--a)) translateX(4vmin) scale(.3)}15%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--far)) scale(1) rotate(200deg)}}
+.have li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-bottom:2px solid var(--blush)}
+.have b{font-family:var(--round);font-weight:400;font-size:18px}
+#shopList h3{font-size:21px;font-weight:400;margin-top:30px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}#win .kitchen{display:none}}
+@media (min-width:720px){
+  .plates{gap:34px 24px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .plates li{max-width:320px;width:100%;justify-self:center}
+  .shop{columns:2;column-gap:48px}
+  .wish form{grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;align-items:end}
+  .dish{grid-template-columns:86px minmax(0,1fr) 400px}
+  .dish .pic{width:86px}
+  .dish .tools{grid-column:auto;margin:0}
+  .owner-knock{grid-template-columns:minmax(0,1fr) 420px;align-items:center}
+  .rates li{grid-template-columns:76px minmax(0,1fr) 440px}
+  .rates .pic{width:76px}
+  .ranks{grid-column:auto}
+  .addrow{grid-template-columns:minmax(0,1fr) auto auto}
+  .addrow>input{grid-column:auto}
+  .ice li{grid-template-columns:minmax(0,1fr) auto auto}
+  .ice .row{order:1}
+  .ice .amt{grid-column:auto;flex-direction:row-reverse}
+}
+@media (max-width:359px){.step{grid-template-columns:38px 44px 38px auto}.addrow .btn{padding-inline:10px}}
+@media (max-width:400px){.shot{grid-template-columns:minmax(0,1fr);justify-items:start}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="gWhite" cx=".4" cy=".34" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".8" stop-color="#f7f3ee"/><stop offset="1" stop-color="#dcd3ca"/></radialGradient>
+  <radialGradient id="gBroth" cx=".42" cy=".36" r=".72"><stop offset="0" stop-color="#fbe6a6"/><stop offset=".7" stop-color="#efc76b"/><stop offset="1" stop-color="#cf9739"/></radialGradient>
+  <radialGradient id="gBlue" cx=".4" cy=".34" r=".78"><stop offset="0" stop-color="#4f9bbd"/><stop offset=".75" stop-color="#2d6f93"/><stop offset="1" stop-color="#1d4d6b"/></radialGradient>
+  <radialGradient id="gStone" cx=".4" cy=".34" r=".78"><stop offset="0" stop-color="#5d5458"/><stop offset=".8" stop-color="#3d3539"/><stop offset="1" stop-color="#272124"/></radialGradient>
+  <linearGradient id="gChick" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d49a"/><stop offset="1" stop-color="#c98744"/></linearGradient>
+  <linearGradient id="gDaikon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf5"/><stop offset="1" stop-color="#eee0b9"/></linearGradient>
+  <radialGradient id="gEgg" cx=".42" cy=".36" r=".72"><stop offset="0" stop-color="#ffdf70"/><stop offset=".72" stop-color="#f7b933"/><stop offset="1" stop-color="#d98a1c"/></radialGradient>
+  <linearGradient id="gPork" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfa07c"/><stop offset="1" stop-color="#a65a3e"/></linearGradient>
+  <linearGradient id="gKim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f46a35"/><stop offset="1" stop-color="#c22a1b"/></linearGradient>
+  <radialGradient id="gJade" cx=".4" cy=".34" r=".78"><stop offset="0" stop-color="#a9d3bb"/><stop offset=".75" stop-color="#74ad90"/><stop offset="1" stop-color="#4d8267"/></radialGradient>
+  <radialGradient id="gClay" cx=".4" cy=".34" r=".78"><stop offset="0" stop-color="#c98254"/><stop offset=".75" stop-color="#a45c33"/><stop offset="1" stop-color="#73391c"/></radialGradient>
+  <radialGradient id="gSoy" cx=".42" cy=".36" r=".72"><stop offset="0" stop-color="#b06a30"/><stop offset=".7" stop-color="#8a4a1d"/><stop offset="1" stop-color="#5c2c10"/></radialGradient>
+  <radialGradient id="gHot" cx=".42" cy=".36" r=".72"><stop offset="0" stop-color="#f0733a"/><stop offset=".7" stop-color="#d24a20"/><stop offset="1" stop-color="#9c2a10"/></radialGradient>
+  <radialGradient id="gCurry" cx=".42" cy=".36" r=".72"><stop offset="0" stop-color="#efb544"/><stop offset=".7" stop-color="#d3912a"/><stop offset="1" stop-color="#a56513"/></radialGradient>
+  <radialGradient id="gCream" cx=".42" cy=".36" r=".72"><stop offset="0" stop-color="#ffefc2"/><stop offset=".7" stop-color="#f8d486"/><stop offset="1" stop-color="#dda94c"/></radialGradient>
+  <radialGradient id="gBean" cx=".42" cy=".36" r=".72"><stop offset="0" stop-color="#a03a42"/><stop offset=".7" stop-color="#7a2028"/><stop offset="1" stop-color="#4f0f18"/></radialGradient>
+  <radialGradient id="gBall" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#f3d9bd"/><stop offset=".7" stop-color="#d3a980"/><stop offset="1" stop-color="#a87c58"/></radialGradient>
+  <radialGradient id="gMush" cx=".4" cy=".34" r=".78"><stop offset="0" stop-color="#a8733f"/><stop offset="1" stop-color="#5f371c"/></radialGradient>
+  <linearGradient id="gBeef" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5644a"/><stop offset="1" stop-color="#5e2c1c"/></linearGradient>
+  <linearGradient id="gPidan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a65a1e"/><stop offset="1" stop-color="#54260c"/></linearGradient>
+  <linearGradient id="gFry" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3b551"/><stop offset="1" stop-color="#c4761f"/></linearGradient>
+  <linearGradient id="gShrimp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb48c"/><stop offset="1" stop-color="#ef7446"/></linearGradient>
+  <linearGradient id="gShell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dfc8"/><stop offset="1" stop-color="#b08d70"/></linearGradient>
+  <linearGradient id="gSalmon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa57c"/><stop offset="1" stop-color="#ef7950"/></linearGradient>
+  <linearGradient id="gPotato" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbdf8c"/><stop offset="1" stop-color="#e0ac45"/></linearGradient>
+  <linearGradient id="gFish" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d7885"/><stop offset=".55" stop-color="#aab3bb"/><stop offset="1" stop-color="#e9e3d4"/></linearGradient>
+  <symbol id="bowl" viewBox="0 0 26 22"><path d="M2 9h22c0 5-3 9-7 10.500V21H9v-1.500C5 18 2 14 2 9z" fill="#c3223a"/><path d="M2 9h22l-.3 2.400H2.300z" fill="#fff" opacity=".55"/><path d="M15 7l8-6M12.500 7L18 .8" stroke="#2b1115" stroke-width="1.800" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<nav aria-label="頁面"><div class="in">
+  <button type="button" data-tab="today">今日餐點</button>
+  <button type="button" data-tab="menu">闆娘招牌</button>
+  <button type="button" data-tab="shop">買菜清單</button>
+  <button type="button" data-tab="boss">闆娘區</button>
+</div></nav>
+
+<main>
+  <section id="v-today" hidden>
+    <div class="cloth"><div class="in">
+      <div class="head"><h1>今日餐點</h1><p id="todayDate"></p></div>
+      <p class="stale" id="stale" hidden></p>
+      <div id="todayPlates"></div>
+    </div></div>
+    <div class="band"><div class="in"><h2>今日已敲碗</h2><div id="board1"></div></div></div>
+    <div class="band blush" id="rateBand"><div class="in"><h2>吃飽了，來評分</h2><p class="hint">SSR 最高，N 最低。可以改，再按一次就收回。</p><div id="rateList"></div></div></div>
+  </section>
+
+  <section id="v-menu" hidden>
+    <div class="cloth"><div class="in">
+      <div class="head"><h1>闆娘招牌</h1><p>想吃哪一道，就敲哪一碗</p></div>
+      <div id="menuPlates"></div>
+    </div></div>
+    <div class="band wish"><div class="in">
+      <h2>菜單上沒有的，許願看看</h2>
+      <form id="wishForm">
+        <div><label for="wishText">想吃什麼</label><input id="wishText" maxlength="40" autocomplete="off" placeholder="例如：滷肉飯"></div>
+        <div><label for="who">你的名字（可以不填，會顯示在闆娘區）</label><input id="who" maxlength="12" autocomplete="nickname"></div>
+        <button class="btn dark" id="wishBtn">敲碗許願</button>
+      </form>
+    </div></div>
+    <div class="band"><div class="in"><h2>今日已敲碗</h2><div id="board2"></div></div></div>
+  </section>
+
+  <section id="v-shop" hidden>
+    <div class="cloth low"><div class="in"><div class="head"><h1>買菜清單</h1><p id="shopFor"></p></div></div></div>
+    <div class="band"><div class="in"><p class="hint" id="shopLeft"></p><div id="shopList"></div></div></div>
+  </section>
+
+  <section id="v-boss" hidden>
+    <div id="desk">
+      <div class="cloth low"><div class="in"><div class="head"><h1>闆娘區</h1><p>在這裡改菜單、冰箱庫存和買菜清單，對方馬上看得到</p></div></div></div>
+      <div class="band"><div class="in">
+        <div class="top"><h2>今天的敲碗</h2></div>
+        <div id="deskKnocks"></div>
+      </div></div>
+      <div class="band blush"><div class="in">
+        <div class="top"><h2>菜單</h2><div class="row"><button class="btn line" type="button" data-do="confirmToday" id="confirmBtn">今天也煮這些</button><button class="btn" type="button" data-do="dishNew">新增菜色</button></div></div>
+        <p class="hint">長按一道菜再上下拖曳，可以調整順序</p>
+        <div id="deskDishes"></div>
+      </div></div>
+      <div class="band"><div class="in">
+        <h2>冰箱庫存</h2>
+        <p class="hint">冰箱有的，買菜清單會自動扣掉。點一下單位可以修改；買菜清單會跟著用同樣的單位。</p>
+        <form class="addrow" id="stockForm">
+          <input id="newStock" list="needNames" aria-label="冰箱裡的品項" placeholder="品項" maxlength="20" autocomplete="off">
+          <span id="stepNewStock"></span>
+          <button class="btn">放進冰箱</button>
+        </form>
+        <datalist id="needNames"></datalist>
+        <div id="deskStock"></div>
+      </div></div>
+      <div class="band blush"><div class="in">
+        <div class="top"><h2>買菜清單</h2><button class="btn line" type="button" data-do="rebuildAsk">依今日餐點重列</button></div>
+        <form class="addrow" id="itemForm">
+          <input id="newItem" list="iceNames" aria-label="品項" placeholder="品項" maxlength="20" autocomplete="off">
+          <span id="stepNewItem"></span>
+          <button class="btn">加入</button>
+        </form>
+        <datalist id="iceNames"></datalist>
+        <p class="hint" id="itemHint" role="status"></p>
+        <div id="deskItems"></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section id="v-wait"><div class="cloth"><div class="in"><h1>私廚餐桌</h1><div class="empty" id="waitText">正在擺桌…</div></div></div></section>
+</main>
+
+<dialog id="dishDlg" aria-labelledby="dishTitle"><form id="dishForm">
+  <h2 id="dishTitle">新增菜色</h2>
+  <div class="shot">
+    <div class="pic" id="shotPic"></div>
+    <div class="stack">
+      <span class="btn line file"><span id="fileLabel">選照片</span><input type="file" id="dishFile" accept="image/*" aria-label="選照片"></span>
+      <div class="seg two" id="cutSeg" hidden><button type="button" data-do="cut" data-v="1">去背</button><button type="button" data-do="cut" data-v="">原圖</button></div>
+      <button class="btn line" type="button" data-do="useArt" id="useArt" hidden>改用插圖</button>
+      <p class="hint" id="shotHint" role="status"></p>
+    </div>
+  </div>
+  <div class="field"><label for="dName">菜名</label><input id="dName" maxlength="20" autocomplete="off"></div>
+  <div class="field"><label for="dNote">一句介紹（可以不填）</label><input id="dNote" maxlength="40" autocomplete="off"></div>
+  <div class="field"><span>今天的狀態</span><div class="seg" id="dState"></div></div>
+  <div class="field"><label for="dIng">食材，一行一樣，中間空一格寫份量。只寫數字的話，會用冰箱裡的單位</label><textarea id="dIng" rows="5" placeholder="雞蛋 5顆"></textarea></div>
+  <div class="foot"><button class="btn line" type="button" data-do="close">取消</button><button class="btn dark" id="dishSave">儲存</button></div>
+</form></dialog>
+
+<dialog id="itemDlg" aria-labelledby="itemTitle"><form id="itemEdit">
+  <h2 id="itemTitle">修改品項</h2>
+  <div class="field"><label for="iName">品項</label><input id="iName" maxlength="20" autocomplete="off"></div>
+  <div class="field" id="iQtyRow"><span>份量</span><span id="stepEdit"></span></div>
+  <p class="hint" id="iNote" hidden></p>
+  <label class="tick" id="iRecipeRow"><input type="checkbox" id="iRecipe"><span id="iRecipeText"></span></label>
+  <div class="foot"><button class="btn line" type="button" data-do="close">取消</button><button class="btn dark">儲存</button></div>
+</form></dialog>
+
+<dialog id="unitDlg" aria-labelledby="unitTitle"><form id="unitForm">
+  <h2 id="unitTitle">改單位</h2>
+  <div class="chips" id="unitChips"></div>
+  <div class="field"><label for="unitText">或自己輸入</label><input id="unitText" maxlength="6" autocomplete="off" placeholder="例如：袋"></div>
+  <div class="foot"><button class="btn line" type="button" data-do="close">取消</button><button class="btn dark">確定</button></div>
+</form></dialog>
+
+<dialog id="askDlg" aria-labelledby="askTitle"><form id="askForm">
+  <h2 id="askTitle"></h2><p id="askText"></p>
+  <div class="foot"><button class="btn line" type="button" data-do="close">取消</button><button class="btn dark" id="askYes"></button></div>
+</form></dialog>
+
+<div id="toast" role="status"></div>
+<div id="win" role="status" hidden></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- 菜色插圖 ---------- */
+const rnd = s => () => (s = s * 16807 % 2147483647) / 2147483647;
+const f1 = n => Math.round(n * 10) / 10;
+function blob(x, y, rx, ry, rot, r, wob = .16, n = 9) {
+  const c = Math.cos(rot), s = Math.sin(rot), p = [];
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2, k = 1 - wob + r() * wob * 2;
+    const u = Math.cos(a) * rx * k, v = Math.sin(a) * ry * k;
+    p.push([x + u * c - v * s, y + u * s + v * c]);
+  }
+  const mid = (a, b) => f1((a[0] + b[0]) / 2) + ' ' + f1((a[1] + b[1]) / 2);
+  let d = 'M' + mid(p[n - 1], p[0]);
+  p.forEach((q, i) => { d += 'Q' + f1(q[0]) + ' ' + f1(q[1]) + ' ' + mid(q, p[(i + 1) % n]); });
+  return d + 'Z';
+}
+const spot = (r, R) => { const a = r() * 6.283, q = Math.sqrt(r()) * R; return [150 + Math.cos(a) * q, 150 + Math.sin(a) * q]; };
+const scallion = (r, n, R) => Array.from({length: n}, () => { const [x, y] = spot(r, R), w = 4 + r() * 2.5;
+  return `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(w)}" ry="${f1(w * .74)}" transform="rotate(${f1(r() * 180)} ${f1(x)} ${f1(y)})" fill="#d9efa4" stroke="${r() > .5 ? '#4f9a35' : '#77b543'}" stroke-width="2.6"/>`; }).join('');
+const plate = (g, rim) => `<circle cx="150" cy="150" r="143" fill="url(#${g})"/><circle cx="150" cy="150" r="136" fill="none" stroke="${rim}" stroke-width="3"/><circle cx="150" cy="152" r="112" fill="rgba(0,0,0,.09)"/><circle cx="150" cy="150" r="110" fill="url(#${g})"/>`;
+
+const kim = (r, x, y, z) => { const t = r() * 6.283, d = blob(x, y, z * 1.250, z * .7, t, r, .24, 11), c = Math.cos(t), s = Math.sin(t);
+      return `<path d="${d}" transform="translate(2 5)" fill="#2a0806" opacity=".45"/><path d="${d}" fill="url(#gKim)" stroke="#a51d12" stroke-width="1"/><path d="M${f1(x - c * z)} ${f1(y - s * z)}Q${f1(x + s * 7)} ${f1(y - c * 7)} ${f1(x + c * z * .8)} ${f1(y + s * z * .8)}" stroke="#ffc48f" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M${f1(x - s * z * .4)} ${f1(y + c * z * .4)}L${f1(x + c * z * .6 - s * z * .45)} ${f1(y + s * z * .6 + c * z * .45)}" stroke="#ff9a63" stroke-width="2" opacity=".8"/>`; };
+function omelette(r, tuna) {
+    let o = plate('gBlue', '#a9d4e6');
+    const wedge = (R, a, b) => `M150 150L${f1(150 + Math.cos(a) * R)} ${f1(150 + Math.sin(a) * R)}A${R} ${R} 0 0 1 ${f1(150 + Math.cos(b) * R)} ${f1(150 + Math.sin(b) * R)}Z`;
+    const n = 6, step = 6.2832 / n;
+    for (let i = 0; i < n; i++) {
+      const a = i * step - .35, b = a + step, m = a + step / 2, out = i === 0 ? 20 : 3, dx = f1(Math.cos(m) * out), dy = f1(Math.sin(m) * out);
+      o += `<g transform="translate(${dx} ${dy})"><path d="${wedge(101, a, b)}" transform="translate(2 9)" fill="#0f3448" opacity=".5"/><path d="${wedge(101, a, b)}" transform="translate(0 6)" fill="#c97a17"/><path d="${wedge(101, a, b)}" fill="url(#gEgg)" stroke="#ffe79a" stroke-width="2" stroke-linejoin="round"/>`;
+      for (let k = 0; k < 7; k++) { const t = a + .16 + r() * (step - .32), q = 34 + r() * 56; o += `<path d="${blob(150 + Math.cos(t) * q, 150 + Math.sin(t) * q, 8 + r() * 9, 5 + r() * 5, r() * 3, r, .25)}" fill="${r() > .45 ? '#c4731a' : '#a65412'}" opacity="${f1(.35 + r() * .3)}"/>`; }
+      if (tuna) for (let k = 0; k < 3; k++) { const t = a + .2 + r() * (step - .4), q = 40 + r() * 46; o += `<path d="${blob(150 + Math.cos(t) * q, 150 + Math.sin(t) * q, 9, 5.500, r() * 3, r, .28, 7)}" fill="#f3cdb0" stroke="#d29a75" stroke-width="1.200"/>`; }
+      o += '</g>';
+    }
+    return o + scallion(r, 22, 84) + '<path d="M84 98Q108 66 148 60" stroke="#fff6cf" stroke-width="6" stroke-linecap="round" fill="none" opacity=".6"/>';
+  }
+const ART = {
+  radish() {
+    const r = rnd(41);
+    let o = `<circle cx="150" cy="150" r="143" fill="url(#gWhite)"/><circle cx="150" cy="150" r="134" fill="none" stroke="#2d6f93" stroke-width="4"/><circle cx="150" cy="150" r="124" fill="#cfc3b4"/><circle cx="150" cy="153" r="120" fill="url(#gBroth)"/>`;
+    for (let i = 0; i < 16; i++) { const [x, y] = spot(r, 106); o += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(3 + r() * 6)}" fill="#fff3c4" opacity=".5" stroke="#dba33f" stroke-width="1"/>`; }
+    [[104, 108, 40, 27, .5], [196, 122, 42, 26, -.5], [130, 208, 44, 27, -.15], [212, 194, 30, 22, .9]].forEach(([x, y, a, b, t]) => {
+      o += `<path d="${blob(x + 3, y + 6, a, b, t, r, .1)}" fill="#8f5a22" opacity=".45"/><path d="${blob(x, y, a, b, t, r, .13)}" fill="url(#gChick)"/><path d="${blob(x - 6, y - 6, a * .56, b * .42, t, r, .22)}" fill="#ffe9bd" opacity=".72"/><path d="${blob(x + a * .3, y + b * .25, a * .26, b * .22, t, r, .25)}" fill="#a9652c" opacity=".55"/>`;
+    });
+    /* 蘿蔔切厚塊：半圓形切面加上側面厚度 */
+    [[150, 80, 34, 200], [78, 166, 33, 95], [160, 156, 37, 20], [236, 156, 27, 300], [98, 232, 26, 150], [184, 240, 29, 330]].forEach(([x, y, q, t]) => {
+      const e = f1(q * .26), top = `M${-q} 0Q${-q} ${-q} 0 ${f1(-q * .98)}Q${q} ${-q} ${q} 0Q${q} ${e} ${f1(q * .8)} ${e}L${f1(-q * .8)} ${e}Q${-q} ${e} ${-q} 0Z`;
+      o += `<g transform="translate(${x} ${y}) rotate(${t})"><path d="${top}" transform="translate(3 13)" fill="#9a6a24" opacity=".4"/><path d="${top}" transform="translate(0 9)" fill="#dcc48a"/><path d="${top}" fill="url(#gDaikon)" stroke="#fffef6" stroke-width="2"/><path d="M${f1(-q * .74)} ${f1(-q * .1)}Q${f1(-q * .7)} ${f1(-q * .74)} 0 ${f1(-q * .74)}Q${f1(q * .7)} ${f1(-q * .74)} ${f1(q * .74)} ${f1(-q * .1)}" stroke="#dccb98" stroke-width="1.500" fill="none"/>`;
+      for (let k = 1; k < 8; k++) { const a = Math.PI * (1 + k / 8); o += `<path d="M${f1(Math.cos(a) * q * .3)} ${f1(Math.sin(a) * q * .3)}L${f1(Math.cos(a) * q * .56)} ${f1(Math.sin(a) * q * .56)}" stroke="#e4d6ab" stroke-width="1.200"/>`; }
+      o += '</g>';
+    });
+    for (let i = 0; i < 9; i++) { const [x, y] = spot(r, 100); o += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="6.500" ry="4.200" transform="rotate(${f1(r() * 180)} ${f1(x)} ${f1(y)})" fill="#d5331f"/><circle cx="${f1(x - 1.500)}" cy="${f1(y - 1.500)}" r="1.300" fill="#ffb09a"/>`; }
+    return o + scallion(r, 17, 100);
+  },
+  cabbage() {
+    const r = rnd(77), tone = ['#e4edb4', '#cbdf87', '#f0f4d2', '#b3cf63', '#d8e79c', '#9fc04f'];
+    let o = plate('gWhite', '#c3223a');
+    const leaf = (x, y, s) => {
+      const t = r() * 6.283, a = s * (1 + r() * .35), b = s * (.62 + r() * .2), c = tone[Math.floor(r() * tone.length)];
+      const d = blob(x, y, a, b, t, r, .2, 11), cx = Math.cos(t), sx = Math.sin(t);
+      let g = `<path d="${d}" transform="translate(2 4)" fill="#5d7a23" opacity=".34"/><path d="${d}" fill="${c}" stroke="#8fb045" stroke-width="1.200"/>`;
+      g += `<path d="M${f1(x - cx * a * .8)} ${f1(y - sx * a * .8)}Q${f1(x + sx * 5)} ${f1(y - cx * 5)} ${f1(x + cx * a * .66)} ${f1(y + sx * a * .66)}" stroke="#fbfdee" stroke-width="${f1(s * .17)}" stroke-linecap="round" fill="none"/>`;
+      for (const k of [-.3, .1, .42]) for (const e of [-1, 1]) g += `<path d="M${f1(x + cx * a * k)} ${f1(y + sx * a * k)}L${f1(x + cx * a * (k + .24) - sx * b * .58 * e)} ${f1(y + sx * a * (k + .24) + cx * b * .58 * e)}" stroke="#f7fae2" stroke-width="1.500" opacity=".85"/>`;
+      return g;
+    };
+    for (let i = 0; i < 20; i++) { const a = i / 20 * 6.283; o += leaf(150 + Math.cos(a) * (74 + r() * 14), 150 + Math.sin(a) * (74 + r() * 14), 27); }
+    for (let i = 0; i < 24; i++) { const [x, y] = spot(r, 66); o += leaf(x, y, 25); }
+    for (let i = 0; i < 9; i++) { const [x, y] = spot(r, 82); o += `<rect x="${f1(x - 13)}" y="${f1(y - 3)}" width="27" height="6.500" rx="3" fill="#f0862a" stroke="#d2661a" stroke-width="1" transform="rotate(${f1(r() * 180)} ${f1(x)} ${f1(y)})"/>`; }
+    for (let i = 0; i < 14; i++) { const [x, y] = spot(r, 84); o += `<path d="${blob(x, y, 6, 4.200, r() * 3, r, .2, 6)}" fill="#fff0bf" stroke="#d9a94c" stroke-width="1.300"/>`; }
+    return o;
+  },
+  tuna: () => omelette(rnd(19), true),
+  kimchi() {
+    const r = rnd(58);
+    let o = plate('gStone', '#8d8186') + '<g transform="translate(150 150) scale(1.180) translate(-150 -150)">';
+    const pork = (x, y) => { const t = r() * 6.283, d = blob(x, y, 33, 17, t, r, .1, 10);
+      const c = Math.cos(t), s = Math.sin(t), ln = (k, w, col) => `<path d="M${f1(x - c * 25 - s * k)} ${f1(y - s * 25 + c * k)}Q${f1(x - s * (k + 5))} ${f1(y + c * (k + 5))} ${f1(x + c * 25 - s * k)} ${f1(y + s * 25 + c * k)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+      return `<path d="${d}" transform="translate(2 5)" fill="#1b0d0c" opacity=".5"/><path d="${d}" fill="url(#gPork)"/>` + ln(-9, 6, '#fbe3cd') + ln(1, 3.500, '#f6d2b4') + ln(9, 2.500, '#7e3a26'); };
+    for (let i = 0; i < 13; i++) { const a = i / 13 * 6.283; const x = 150 + Math.cos(a) * 74, y = 150 + Math.sin(a) * 74; o += i % 2 ? pork(x, y) : kim(r, x, y, 27); }
+    for (let i = 0; i < 15; i++) { const [x, y] = spot(r, 58); o += i % 2 ? kim(r, x, y, 24) : pork(x, y); }
+    for (let i = 0; i < 9; i++) { const [x, y] = spot(r, 86); o += `<rect x="${f1(x - 12)}" y="${f1(y - 3.500)}" width="25" height="7" rx="3" fill="#5fa53a" stroke="#3f7f27" stroke-width="1" transform="rotate(${f1(r() * 180)} ${f1(x)} ${f1(y)})"/>`; }
+    for (let i = 0; i < 34; i++) { const [x, y] = spot(r, 92); o += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="3" ry="1.700" fill="#fff3d6" transform="rotate(${f1(r() * 180)} ${f1(x)} ${f1(y)})"/>`; }
+    return o + '</g>';
+  }
+};
+const drawn = {};
+const art = key => drawn[key] || (drawn[key] = ART[key]());
+
+/* ---------- 沒有照片的菜：依菜名和食材自動畫，畫法和上面四道菜一致 ---------- */
+const el = (x, y, a, b, c, o = 1) => `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(a)}" ry="${f1(b)}" fill="${c}"${o < 1 ? ` opacity="${o}"` : ''}/>`;
+const st = (d, c, w, o = 1) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${o < 1 ? ` opacity="${o}"` : ''}/>`;
+const fl = (d, c, o = 1) => `<path d="${d}" fill="${c}"${o < 1 ? ` opacity="${o}"` : ''}/>`;
+/* 一塊食材：先畫往下掉的影子，再畫本體 */
+const piece = (x, y, t, d, fill, inner = '', edge = '') => `<g transform="translate(${f1(x)} ${f1(y)})"><path d="${d}" transform="translate(2 5) rotate(${t})" fill="#241008" opacity=".36"/><g transform="rotate(${t})"><path d="${d}" fill="${fill}"${edge ? ` stroke="${edge}" stroke-width="1.500"` : ''}/>${inner}</g></g>`;
+const spin = r => Math.floor(r() * 360);
+const oval = (a, b) => `M${-a} 0A${a} ${b} 0 1 1 ${a} 0A${a} ${b} 0 1 1 ${-a} 0Z`;
+const box = (a, b, q = 4) => `M${q - a} ${-b}H${a - q}Q${a} ${-b} ${a} ${q - b}V${b - q}Q${a} ${b} ${a - q} ${b}H${q - a}Q${-a} ${b} ${-a} ${b - q}V${q - b}Q${-a} ${-b} ${q - a} ${-b}Z`;
+const leafy = (tones, edge, rib) => (x, y, r) => {
+  const a = 27 + r() * 7, b = a * .58, d = blob(0, 0, a, b, 0, r, .18, 11);
+  let v = st(`M${f1(-a * .8)} 0Q0 -5 ${f1(a * .68)} 0`, rib, 4.5);
+  for (const k of [-.3, .1, .42]) for (const e of [-1, 1]) v += st(`M${f1(a * k)} 0L${f1(a * (k + .22))} ${f1(b * .56 * e)}`, rib, 1.5, .8);
+  return piece(x, y, spin(r), d, tones[Math.floor(r() * tones.length)], v, edge);
+};
+const chunk = (fill, light, dark, a = 24, b = 17) => (x, y, r) => piece(x, y, spin(r), blob(0, 0, a, b, 0, r, .13), fill, fl(blob(-a * .16, -b * .26, a * .56, b * .42, 0, r, .2), light, .7) + fl(blob(a * .36, b * .34, a * .28, b * .22, 0, r, .25), dark, .5));
+const strip = (tones, edge, a = 21, b = 5) => (x, y, r) => piece(x, y, spin(r), `M${-a} ${-b}Q0 ${-b - 7} ${a} ${-b}Q${a + 4} 0 ${a} ${b}Q0 ${b - 7} ${-a} ${b}Q${-a - 4} 0 ${-a} ${-b}Z`, tones[Math.floor(r() * tones.length)], st(`M${-a + 4} ${-b + 1}Q0 ${-b - 5} ${a - 5} ${-b + 1}`, '#fff', 1.6, .55), edge);
+
+const PIECE = {
+  chicken: chunk('url(#gChick)', '#ffe9bd', '#a9652c', 25, 18),
+  pork(x, y, r) { return piece(x, y, spin(r), blob(0, 0, 31, 16, 0, r, .1, 10), 'url(#gPork)', st('M-23 -8Q0 -12 23 -8', '#fbe3cd', 5.5) + st('M-24 1Q0 -4 24 1', '#f6d2b4', 3.2) + st('M-20 9Q0 5 20 9', '#7e3a26', 2.4)); },
+  beef(x, y, r) { return piece(x, y, spin(r), blob(0, 0, 27, 17, 0, r, .12), 'url(#gBeef)', st('M-17 -6Q0 -10 17 -6', '#c78f70', 2, .8) + st('M-19 1Q0 -3 19 1', '#c78f70', 1.6, .6) + st('M-15 8Q0 4 15 8', '#3a180f', 2, .6)); },
+  rib(x, y, r) { return piece(x, y, spin(r), blob(0, 0, 26, 17, 0, r, .1), 'url(#gBeef)', fl(blob(-6, -5, 13, 6, 0, r, .2), '#d99b74', .7) + el(20, 1, 8, 7, '#fdf3df') + el(20, 1, 4, 3.4, '#dcbc8c')); },
+  mince(x, y, r) { let o = ''; for (let i = 0; i < 7; i++) o += fl(blob(x - 15 + r() * 30, y - 11 + r() * 22, 6 + r() * 3, 4.5 + r() * 2, r() * 3, r, .25, 7), ['#8c4a2b', '#a65c38', '#6f3620'][i % 3]); return fl(blob(x + 1, y + 4, 22, 15, 0, r, .15), '#241008', .3) + o + el(x - 6, y - 6, 3, 1.6, '#e2a987', .8); },
+  cutlet(x, y, r) { let o = ''; for (let i = 0; i < 9; i++) o += el(-20 + r() * 40, -11 + r() * 22, 2.6, 1.8, i % 2 ? '#fbd68a' : '#a9601a', .8); return piece(x, y, spin(r), blob(0, 0, 29, 18, 0, r, .13, 12), 'url(#gFry)', o, '#a9601a'); },
+  sausage(x, y, r) { return piece(x, y, spin(r), oval(19, 14), '#c8412f', el(-1, -1, 15, 10.500, '#e0705a') + el(-6, -3, 2.200, 1.800, '#ffd9c9') + el(4, 2, 2.400, 1.800, '#ffd9c9') + el(5, -5, 1.800, 1.400, '#ffd9c9') + el(-3, 5, 1.800, 1.400, '#ffd9c9'), '#8f2419'); },
+  ball(x, y, r) { return piece(x, y, 0, oval(17, 16), 'url(#gBall)', el(-5, -6, 5, 3.200, '#fff', .55), '#a87c58'); },
+  tang(x, y, r) { return piece(x, y, 0, oval(17, 16), 'url(#gWhite)', el(-5, -6, 5, 3, '#fff'), '#ddd0c6'); },
+  shrimp(x, y, r) { return piece(x, y, spin(r), 'M-15 12C-26 -6 -8 -24 10 -17C24 -11 24 6 14 12C15 3 11 -3 3 -3C-6 -3 -8 4 -4 12C-7 15 -12 15 -15 12Z', 'url(#gShrimp)', st('M-15 -6L-6 -1', '#fff3ea', 2.500) + st('M-7 -15L-2 -4', '#fff3ea', 2.500) + st('M6 -17L5 -4', '#fff3ea', 2.500) + st('M17 -11L11 -1', '#fff3ea', 2.500) + fl('M14 11L24 20L15 18L10 25L10 12Z', '#e2512c'), '#d9603a'); },
+  clam(x, y, r) { let o = ''; for (const k of [-14, -7, 0, 7, 14]) o += st(`M0 13L${k} -10`, '#8a6a52', 1.500, .7); return piece(x, y, spin(r), 'M-21 4C-21 -12 -8 -17 0 -17C8 -17 21 -12 21 4C14 12 6 15 0 15C-6 15 -14 12 -21 4Z', 'url(#gShell)', o + st('M-16 1Q0 -13 16 1', '#8a6a52', 1.400, .6), '#7b5b45'); },
+  squid(x, y, r) { const t = spin(r); return `<g transform="translate(${f1(x)} ${f1(y)})">` + `<g transform="translate(2 5) rotate(${t})">${st(oval(15, 11), '#241008', 8, .32)}</g><g transform="rotate(${t})">${st(oval(15, 11), '#e7b9ad', 9)}${st(oval(15, 11), '#fff6f0', 6.500)}</g></g>`; },
+  salmon(x, y, r) { return piece(x, y, spin(r), box(24, 14, 6), 'url(#gSalmon)', st('M-15 -13Q-9 0 -15 13', '#ffd9c4', 2.500) + st('M-3 -13Q3 0 -3 13', '#ffd9c4', 2.500) + st('M9 -13Q15 0 9 13', '#ffd9c4', 2.500), '#d86a45'); },
+  tunaf(x, y, r) { return piece(x, y, spin(r), blob(0, 0, 18, 11, 0, r, .26, 8), '#efc6a8', st('M-10 -2Q0 -6 10 -2', '#c98d68', 1.600) + st('M-8 4Q0 1 9 4', '#c98d68', 1.400), '#cf9a77'); },
+  fish(x, y, r) { return piece(x, y, spin(r), blob(0, 0, 26, 16, 0, r, .1), 'url(#gDaikon)', st('M-12 -13Q-6 0 -12 13', '#d8c7a0', 1.800) + st('M0 -14Q6 0 0 14', '#d8c7a0', 1.800) + st('M12 -12Q17 0 12 12', '#d8c7a0', 1.800) + st('M-22 9Q0 19 22 9', '#8b8f96', 3), '#e0d2ae'); },
+  tofu(x, y, r) { const t = Math.floor(r() * 50 - 25), d = box(18, 16, 4); return `<g transform="translate(${f1(x)} ${f1(y)})">${`<g transform="translate(3 13) rotate(${t})">${fl(d, '#241008', .32)}</g><g transform="translate(0 8) rotate(${t})">${fl(d, '#ddcba6')}</g><g transform="rotate(${t})">${fl(d, '#fffaf0')}${st('M-12 -11H8', '#fff', 3)}${st('M14 -8V10', '#efe2c6', 2)}</g>`}</g>`; },
+  dgan(x, y, r) { return piece(x, y, spin(r), box(22, 11, 3), '#b9783f', fl(box(18, 7, 2), '#dba76b') + st('M-14 -3H12', '#f0cd9b', 2, .8), '#8a5225'); },
+  egg(x, y, r) { return piece(x, y, spin(r), blob(0, 0, 24, 17, 0, r, .24, 11), 'url(#gEgg)', fl(blob(-6, -5, 11, 6, 0, r, .25), '#fff3b8', .85) + fl(blob(9, 6, 7, 3.500, 0, r, .25), '#d98a1c', .5)); },
+  egg2(x, y, r) { return piece(x, y, spin(r), oval(22, 17), '#fffaf0', el(1, 0, 12, 10.500, '#f59a1b') + el(-2, -3, 6, 4, '#ffd05e'), '#c99b6a'); },
+  pidan(x, y, r) { return piece(x, y, spin(r), oval(22, 17), 'url(#gPidan)', el(1, 0, 11, 9.500, '#3d4438') + el(1, 0, 6, 5, '#59644a') + st('M-15 -8Q-4 -15 10 -12', '#ffd9a0', 2.500, .7), '#2c1408'); },
+  ear(x, y, r) { return piece(x, y, spin(r), blob(0, 0, 25, 16, 0, r, .26, 11), '#4a2f28', st('M-16 -2Q-6 -10 4 -4T18 -2', '#8b6253', 2.800) + st('M-13 6Q0 1 12 7', '#241310', 2.200, .7), '#2b1713'); },
+  sunny(x, y, r) { return piece(x, y, spin(r), blob(0, 0, 40, 34, 0, r, .12, 11), '#fffdf6', el(0, 0, 15.500, 15, '#f7a51d') + el(-4, -5, 6, 4, '#ffe08a'), '#d9a860'); },
+  tomato(x, y, r) { return piece(x, y, spin(r), 'M-23 2C-20 -17 20 -17 23 2C14 13 -14 13 -23 2Z', '#d92f22', fl('M-17 2C-13 -9 13 -9 17 2C10 8 -10 8 -17 2Z', '#f4735a') + el(-6, 1, 3, 2, '#ffe0a0') + el(5, 1, 3, 2, '#ffe0a0') + st('M-15 -7Q0 -15 13 -8', '#ffb9a8', 2, .8), '#a81a12'); },
+  carrot(x, y, r) { return piece(x, y, spin(r), oval(15, 13), '#f0862a', el(0, 0, 9, 7.600, '#f9a94e') + el(0, 0, 3.500, 3, '#ffc97f'), '#cf6316'); },
+  potato: chunk('url(#gPotato)', '#fff3c0', '#c58a2e', 22, 18),
+  pumpkin(x, y, r) { return piece(x, y, spin(r), 'M-23 8Q0 -28 23 8Q0 20 -23 8Z', '#f29a26', st('M-14 2Q0 -13 14 2', '#ffd07c', 4) + st('M-22 9Q0 21 22 9', '#3f7a35', 5)); },
+  corn(x, y, r) { let o = ''; for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; o += el(Math.cos(a) * 14, Math.sin(a) * 13, 4, 3.600, i % 2 ? '#ffd94a' : '#f7bd22'); } return piece(x, y, spin(r), oval(19, 18), '#e9a90f', o + el(0, 0, 9, 8.500, '#fdf0be') + el(0, 0, 3.500, 3.200, '#e5cd86'), '#c98a0c'); },
+  radish(x, y, r) { return piece(x, y, spin(r), 'M-24 4Q-24 -22 0 -22Q24 -22 24 4Q24 9 18 9H-18Q-24 9 -24 4Z', 'url(#gDaikon)', st('M-17 1Q-15 -15 0 -15Q15 -15 17 1', '#dccb98', 1.500) + st('M-18 13H18', '#dcc48a', 5), '#fffef6'); },
+  broc(x, y, r) { return floret(x, y, r, ['#3f8f3a', '#5aa945', '#2f7330'], '#b9d98a'); },
+  cauli(x, y, r) { return floret(x, y, r, ['#fffaf0', '#f3e8cf', '#e6d6b2'], '#d9e6a8'); },
+  mush(x, y, r) { return piece(x, y, spin(r), oval(21, 19), 'url(#gMush)', st('M-10 0H10', '#f2dcb8', 3.500) + st('M0 -9V9', '#f2dcb8', 3.500) + st('M-14 -9Q-6 -16 6 -15', '#c99a6b', 2.500, .7), '#4e2c17'); },
+  eggplant(x, y, r) { return piece(x, y, spin(r), box(26, 10, 6), '#5b2a72', fl(box(22, 5, 4), '#efe2b8') + st('M-16 -1H-8M-2 1H6M12 -1H17', '#cdb67c', 1.800), '#3d1850'); },
+  cuke(x, y, r) { return piece(x, y, spin(r), oval(17, 15), '#4d8f3c', el(0, 0, 14, 12, '#dcedb0') + el(-4, -3, 2.200, 1.400, '#fbfde6') + el(5, -2, 2.200, 1.400, '#fbfde6') + el(0, 5, 2.200, 1.400, '#fbfde6') + el(-5, 3, 1.800, 1.200, '#b8d27c'), '#33702a'); },
+  pepper: strip(['#3f9a3c', '#d8321f', '#f3b01f'], '#00000022', 22, 6),
+  onion(x, y, r) { const t = spin(r); return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${t})">${st('M-19 8Q0 -18 19 8', '#7a4b1c', 7, .25)}${st('M-19 5Q0 -21 19 5', '#e7cf9f', 7)}${st('M-19 5Q0 -21 19 5', '#fff8e6', 4)}</g>`; },
+  bean: strip(['#5fa53a', '#74b848', '#4c8f30'], '#3f7f27', 27, 4),
+  sprout(x, y, r) { return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${spin(r)})">${st('M-22 6Q0 -12 20 3', '#7a5a2c', 5, .28)}${st('M-22 2Q0 -16 20 -1', '#fffdf2', 5)}${st('M-20 0Q0 -17 18 -3', '#e4dcc0', 1.200)}${el(21, -1, 6, 4, '#f3cf56')}</g>`; },
+  bamboo(x, y, r) { return piece(x, y, spin(r), 'M-24 9L-18 -9Q4 -15 25 0Q4 13 -24 9Z', '#f3dfa2', st('M-15 -4Q4 -9 17 0', '#cfae62', 1.600) + st('M-17 3Q3 1 15 4', '#cfae62', 1.600), '#cba95c'); },
+  lotus(x, y, r) { let o = ''; for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283; o += el(Math.cos(a) * 11, Math.sin(a) * 10, 3.200, 2.900, '#9c7a55'); } return piece(x, y, spin(r), oval(20, 18), '#f8ead0', o + el(0, 0, 2.600, 2.400, '#9c7a55'), '#c7a376'); },
+  weed(x, y, r) { return piece(x, y, spin(r), blob(0, 0, 27, 14, 0, r, .24, 11), '#2f4a35', st('M-20 0Q-8 -9 0 0T20 0', '#5d7f5c', 2.500) + st('M-15 6Q0 0 14 6', '#17291d', 2, .7)); },
+  kimchi: (x, y, r) => kim(r, x, y, 25),
+  cabbage: leafy(['#e4edb4', '#cbdf87', '#f0f4d2', '#b3cf63'], '#8fb045', '#fbfdee'),
+  green: leafy(['#4f9a3c', '#3c8234', '#69b04a'], '#2c6428', '#cfe6a4'),
+  redbean(x, y, r) { return beans(x, y, r, ['#8c1f2b', '#a83340', '#6f1520']); },
+  mung(x, y, r) { return beans(x, y, r, ['#7f9b3c', '#9db653', '#64802c']); }
+};
+function floret(x, y, r, tones, stem) {
+  let o = `<g transform="translate(${f1(x)} ${f1(y)})">` + fl(blob(3, 8, 22, 17, 0, r, .1), '#241008', .34) + st('M0 4L4 22', stem, 11);
+  for (let i = 0; i < 9; i++) { const a = i * 2.4, q = Math.sqrt(i / 9) * 17; o += fl(blob(Math.cos(a) * q, Math.sin(a) * q * .8 - 3, 9, 8, 0, r, .16, 8), tones[i % 3]); }
+  return o + el(-6, -10, 4, 2.600, '#fff', .35) + '</g>';
+}
+function beans(x, y, r, tones) {
+  let o = '';
+  for (let i = 0; i < 8; i++) { const a = x - 20 + r() * 40, b = y - 18 + r() * 36; o += `<g transform="rotate(${spin(r)} ${f1(a)} ${f1(b)})">${el(a + 1, b + 2, 7, 5, '#241008', .3)}${el(a, b, 7, 5, tones[i % 3])}${el(a - 2, b - 1.500, 2.400, 1.200, '#fff', .5)}</g>`; }
+  return o;
+}
+const bits = (n, R, draw) => (r, k = 1) => { let o = ''; for (let i = 0; i < n * k; i++) { const [x, y] = spot(r, R); o += `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${spin(r)})">${draw(r, i)}</g>`; } return o; };
+const TOP = {
+  scallion: r => scallion(r, 17, 84),
+  garlic: bits(12, 82, r => `<path d="${blob(0, 0, 6, 4.200, 0, r, .2, 6)}" fill="#fff0bf" stroke="#d9a94c" stroke-width="1.300"/>`),
+  chili: bits(10, 82, () => st(oval(5, 4), '#d5271a', 3) + el(0, 0, 1.600, 1.200, '#ffe3a6')),
+  drychili: bits(7, 78, () => fl('M-14 0Q-6 -7 8 -4Q16 -2 18 3Q6 6 -4 5Q-12 5 -14 0Z', '#a3170f') + st('M-9 -1Q0 -4 10 -1', '#ea6a50', 1.600)),
+  basil: bits(8, 78, () => fl('M-15 0Q-4 -12 15 0Q-4 11 -15 0Z', '#2f7a3d') + st('M-12 0H11', '#a9d58c', 1.600) + st('M-3 0L2 -5M-3 0L2 5', '#a9d58c', 1)),
+  ginger: bits(11, 82, () => st('M-10 1Q0 -4 10 1', '#b98d33', 4.500, .5) + st('M-10 0Q0 -5 10 0', '#fbe29a', 3.200)),
+  peanut: bits(11, 80, () => el(1, 2, 7, 5, '#241008', .3) + el(0, 0, 7, 5, '#e6b873') + st('M-5 0H5', '#b98343', 1.200)),
+  sesame: bits(30, 90, () => el(0, 0, 3, 1.700, '#fff3d6')),
+  goji: bits(8, 86, () => el(0, 0, 6.500, 4.200, '#d5331f') + el(-1.500, -1.500, 1.400, 1.200, '#ffb09a'))
+};
+
+/* 看懂菜名和食材。前面的先比對，比對到就拿掉，所以「雞蛋」不會被當成雞 */
+const WORDS = [
+  ['', '魚香|魚露|蠔油|沙茶醬?|番茄醬|蕃茄醬|豆瓣醬|甜麵醬|豆腐乳|醬油膏|醬油|麻油|香油|苦茶油|橄欖油|奶油|高湯|雞粉|雞精|米酒|米醋|白醋|黑醋|烏醋|味醂|胡椒粉?|太白粉|地瓜粉|麵包粉|麵粉|冰糖|砂糖|鹽巴|鹽(?!酥|水)|咖哩塊|牛奶|鮮奶'],
+  ['tang', '湯圓|芋圓|粉圓'], ['pidan', '皮蛋'], ['egg2', '滷蛋|茶葉蛋|溏心蛋|水煮蛋|鹹蛋'], ['sunny', '荷包蛋|太陽蛋'], ['egg', '雞蛋|鴨蛋|蛋花|蛋'],
+  ['kimchi', '泡菜'], ['mince', '豬絞肉|牛絞肉|絞肉|肉末|肉燥|滷肉|肉醬|瓜仔肉|打拋豬?肉?'], ['ball', '獅子頭|貢丸|魚丸|蝦丸|肉丸|丸子|丸'], ['sausage', '香腸|熱狗|臘腸|火腿'],
+  ['cutlet', '雞排|豬排|排骨酥|鹽酥雞|炸雞|唐揚雞?|天婦羅|甜不辣|炸物'], ['rib', '排骨|小排|肋排|子排|軟骨|豬腳'], ['beef', '牛腩|牛腱|牛小排|牛肉片?|牛排|牛|羊肉|羊'],
+  ['chicken', '帶骨雞腿|雞腿肉?|雞胸肉?|雞翅|雞丁|雞肉|雞|鴨肉|鴨|鵝肉|鵝'], ['shrimp', '蝦仁|蝦米|鮮蝦|草蝦|白蝦|蝦'], ['clam', '蛤蜊|蛤蠣|蛤|蜆仔?|海瓜子|淡菜|牡蠣|鮮蚵|蚵仔?'], ['squid', '花枝|透抽|小卷|中卷|魷魚|章魚|軟絲'],
+  ['salmon', '鮭魚'], ['tunaf', '鮪魚罐頭|鮪魚'], ['fish', '鱸魚|鱈魚|鯛魚|虱目魚|黃魚|吳郭魚|秋刀魚|鯖魚|魚片|魚肚|魚'],
+  ['pork', '五花肉片?|豬肉片?|肉絲|肉片|梅花肉|松阪豬?肉?|培根|里肌肉?|控肉|爌肉|東坡肉|豬肝|豬|肉'],
+  ['dgan', '油豆腐|豆干|豆乾|豆皮|豆包|百頁|菜脯|蘿蔔乾|梅乾菜|酸菜|榨菜|筍乾|年糕'], ['tofu', '豆腐|豆花'], ['tomato', '番茄|蕃茄'], ['eggplant', '茄子|茄'], ['cauli', '白花椰菜?|花菜'], ['broc', '花椰菜|青花菜|綠花椰'],
+  ['carrot', '紅蘿蔔|胡蘿蔔'], ['radish', '白蘿蔔|蘿蔔|菜頭'], ['green', '地瓜葉|小白菜|空心菜|菠菜|青江菜|油菜|芥蘭菜?|芥藍菜?|莧菜|A菜|韭菜|水蓮|龍鬚菜'], ['potato', '馬鈴薯|洋芋|地瓜|芋頭|山藥'], ['pumpkin', '南瓜'], ['corn', '玉米筍|玉米'],
+  ['ear', '黑木耳|白木耳|木耳'], ['mush', '香菇|杏鮑菇|金針菇|鴻喜菇|蘑菇|菇'], ['cuke', '小黃瓜|大黃瓜|黃瓜|絲瓜|苦瓜|冬瓜|櫛瓜|瓠瓜|蒲瓜'], ['pepper', '青椒|甜椒|彩椒|紅椒|黃椒|糯米椒'], ['onion', '洋蔥'],
+  ['redbean', '紅豆|花豆'], ['mung', '綠豆|薏仁'], ['sprout', '豆芽菜?|銀芽'], ['bean', '四季豆|豌豆|甜豆|荷蘭豆|蘆筍|毛豆|秋葵|皇帝豆|長豆'], ['bamboo', '竹筍|筍'], ['lotus', '蓮藕|蓮子'], ['weed', '海帶芽?|昆布|海苔|紫菜|裙帶菜'],
+  ['cabbage', '高麗菜|大白菜|娃娃菜|包心菜|白菜|萵苣|生菜|大陸妹'], ['drychili', '乾辣椒'], ['chili', '辣椒|麻辣|辣'], ['basil', '九層塔|羅勒|香菜|芹菜|巴西里'], ['ginger', '薑絲|老薑|嫩薑|生薑|薑'],
+  ['garlic', '蒜頭|蒜泥|蒜苗|大蒜|蒜'], ['peanut', '花生|腰果|堅果'], ['sesame', '白芝麻|黑芝麻|芝麻'], ['goji', '枸杞|紅棗'], ['scallion', '青蔥|蔥花|珠蔥|蔥'], ['green', '青菜|時蔬|野菜|蔬菜|沙拉|菜']
+].map(([k, w]) => [k, new RegExp(w, 'g')]);
+/* 菜名裡沒寫出來、但大家都知道會有的料 */
+const KNOWN = [['螞蟻上樹', '冬粉絞肉蔥'], ['麻婆', '絞肉辣椒蔥'], ['宮保', '乾辣椒花生蔥'], ['三杯', '九層塔蒜薑'], ['蔥爆', '蔥洋蔥'], ['獅子頭', '獅子頭白菜'], ['糖醋', '青椒洋蔥'], ['咖哩', '馬鈴薯紅蘿蔔'], ['味噌湯', '豆腐海帶蔥'], ['酸辣湯', '豆腐木耳蛋紅蘿蔔'], ['牛肉麵', '牛肉青江菜蔥'], ['拉麵', '叉燒肉溏心蛋海苔蔥'], ['滷肉飯', '滷蛋小黃瓜'], ['打拋', '九層塔番茄辣椒'], ['親子丼', '雞肉蛋洋蔥'], ['牛丼', '牛肉洋蔥'], ['炒飯', '蛋蔥'], ['關東煮', '白蘿蔔貢丸玉米油豆腐'], ['火鍋', '白菜貢丸香菇豆腐'], ['清蒸', '蔥薑']];
+function sense(text) {
+  const got = [];
+  WORDS.forEach(([k, w]) => { let hit = false; text = text.replace(w, () => { hit = true; return ' '; }); if (hit && k && got.indexOf(k) < 0) got.push(k); });
+  return got;
+}
+const bowl = (rim, inside) => `<circle cx="150" cy="150" r="143" fill="url(#gWhite)"/><circle cx="150" cy="150" r="134" fill="none" stroke="${rim}" stroke-width="4"/><circle cx="150" cy="150" r="124" fill="#cfc3b4"/><circle cx="150" cy="153" r="120" fill="${inside}"/>`;
+const PLATES = [['gWhite', '#c3223a'], ['gBlue', '#a9d4e6'], ['gStone', '#8d8186'], ['gJade', '#d8efe0'], ['gWhite', '#2d6f93']];
+/* 由外往內均勻擺，中間的疊在上面 */
+const spread = (n, R, draw) => { let o = ''; for (let i = n - 1; i >= 0; i--) { const a = i * 2.39996, q = R * Math.sqrt((i + .4) / n); o += draw(150 + Math.cos(a) * q, 150 + Math.sin(a) * q, i); } return o; };
+function mixer(kinds) {
+  const list = kinds.map(([k, w]) => ({k, w, c: 0})), sum = list.reduce((a, b) => a + b.w, 0);
+  return () => { list.forEach(x => { x.c += x.w; }); const top = list.reduce((a, b) => b.c > a.c ? b : a); top.c -= sum; return top.k; };
+}
+const rice = (r, R, n) => { let o = `<path d="${blob(150, 150, R, R, 0, r, .04, 14)}" fill="#f3ebdd"/>`; for (let i = 0; i < n; i++) { const [x, y] = spot(r, R - 5); o += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="6" ry="3" fill="${i % 4 ? '#fffdf8' : '#e3d7c3'}" transform="rotate(${spin(r)} ${f1(x)} ${f1(y)})"/>`; } return o; };
+const noodles = (r, R, col, dark) => { let o = fl(blob(150, 150, R * .97, R * .95, 0, r, .05, 14), dark) + fl(blob(150, 149, R * .92, R * .9, 0, r, .05, 14), col, .45); for (let i = 0; i < 52; i++) { const a = r() * 6.283, b = a + 1.6 + r() * 1.8, q = R * (.62 + r() * .38), w = R * (.5 + r() * .5), k = (r() - .5) * R; const d = `M${f1(150 + Math.cos(a) * q)} ${f1(150 + Math.sin(a) * q)}Q${f1(150 + k)} ${f1(150 - k * .6)} ${f1(150 + Math.cos(b) * w)} ${f1(150 + Math.sin(b) * w)}`; o += st(d, dark, 8.500) + st(d, col, 6); } return o; };
+function wholeFish(r) {
+  let o = `<g transform="rotate(-24 150 150)">` + fl('M38 154C62 104 146 92 202 134L252 104Q242 150 254 196L202 168C146 208 62 200 38 154Z', '#241008', .34) + `<g transform="translate(-2 -7)">` + fl('M38 154C62 104 146 92 202 134L252 104Q242 150 254 196L202 168C146 208 62 200 38 154Z', 'url(#gFish)');
+  o += fl('M44 158C72 194 146 200 200 166C150 178 92 178 44 158Z', '#f1ead8', .8) + st('M82 116Q98 152 82 188', '#5c6470', 2.500, .7) + st('M206 136L244 112M210 150H248M206 164L246 188', '#4f5763', 1.800, .7);
+  for (const x of [112, 142, 172]) o += st(`M${x} 118Q${x + 16} 150 ${x - 2} 182`, '#fbf1da', 6) + st(`M${x + 3} 120Q${x + 19} 150 ${x + 1} 181`, '#4f5763', 1.600, .6);
+  return o + el(62, 142, 7, 7, '#fffdf4') + el(62, 142, 3.600, 3.600, '#22191a') + st('M98 122Q140 104 186 126', '#fff', 3, .45) + '</g></g>';
+}
+function dumplings(r) {
+  const one = (x, y, t) => piece(x, y, t, 'M-32 8C-30 -20 30 -20 32 8C20 17 -20 17 -32 8Z', 'url(#gWhite)', fl('M-25 9C-14 14 14 14 25 9C14 17 -14 17 -25 9Z', '#e2a94f', .8) + [-20, -10, 0, 10, 20].map(k => st(`M${k} ${f1(-11 + Math.abs(k) * .3)}L${k * .72} ${f1(-2 + Math.abs(k) * .1)}`, '#cdbdab', 2.200)).join(''), '#dccdbd');
+  let o = '';
+  [[88, 96], [152, 84], [214, 100], [80, 148], [146, 138], [212, 154], [96, 202], [160, 194], [220, 206]].forEach(([x, y]) => { o += one(x - 2, y, Math.round(-14 + r() * 28)); });
+  return o;
+}
+/* 看不出是什麼菜：端上一鍋蓋著蓋子的 */
+function pot(r) {
+  const g = ['gBlue', 'gClay', 'gJade'][Math.floor(r() * 3)];
+  return fl('M4 128H36V172H4Q-4 150 4 128ZM296 128H264V172H296Q304 150 296 128Z', '#3a2a26') + `<circle cx="150" cy="150" r="128" fill="#3a2a26"/><circle cx="150" cy="150" r="118" fill="url(#${g})"/><circle cx="150" cy="150" r="96" fill="none" stroke="#fff" stroke-width="3" opacity=".28"/><circle cx="150" cy="150" r="60" fill="none" stroke="#fff" stroke-width="3" opacity=".22"/>` + st('M74 104Q98 66 146 58', '#fff', 8, .45) + el(154, 160, 30, 28, '#241008', .4) + el(150, 150, 28, 27, '#3a2a26') + el(150, 148, 21, 20, 'url(#gClay)') + el(143, 140, 8, 5, '#fff', .5) + el(206, 98, 5, 5, '#241008', .6);
+}
+function autoArt(name, ingredients) {
+  const key = name + '\n' + ingredients;
+  if (drawn[key]) return drawn[key];
+  let seed = 7;
+  for (const c of name) seed = (seed * 31 + c.codePointAt(0)) % 2147483000;
+  const r = rnd(seed + 11);
+  for (let i = 0; i < 4; i++) r();
+  const is = w => new RegExp(w).test(name);
+  const extra = KNOWN.filter(([k]) => name.indexOf(k) >= 0).map(k => k[1]).join(' ');
+  const main = sense(name), more = sense(extra), list = sense(ingredients.split('\n').map(l => l.trim().split(/\s/)[0]).join(' '));
+  const weight = {};
+  main.forEach((k, i) => { weight[k] = i ? 5 : 7; });
+  more.forEach(k => { weight[k] = weight[k] || 2; });
+  list.forEach(k => { weight[k] = weight[k] || (main.some(m => PIECE[m]) ? 1.200 : 3); });
+  const mains = Object.keys(weight).filter(k => PIECE[k]).sort((a, b) => weight[b] - weight[a]).slice(0, 5).map(k => [k, weight[k]]);
+  const tops = Object.keys(weight).filter(k => TOP[k]);
+  const noodle = is('麵(?!包|粉)|米粉|冬粉|粿條|河粉|烏龍|粄條|米苔目|螞蟻上樹'), bowlRice = is('飯|丼|粥'), dump = is('餃|鍋貼|餛飩|抄手|小籠|燒賣|包子|水煎包');
+  const wet = is('湯(?!圓)|燉|煲|鍋(?!貼|巴)|羹|粥|關東煮|湯圓|豆花|味噌') || noodle && is('牛肉麵|拉麵|陽春|擔仔|湯');
+  const curry = is('咖哩'), hot = is('麻婆|麻辣|辣|番茄|蕃茄|茄汁|糖醋|魚香|韓式|泡菜|打拋'), dark = is('紅燒|滷|三杯|醬|沙茶|宮保|照燒|黑胡椒|控肉|爌肉|東坡|牛肉麵|麻油|藥|蔥爆|燒'), cream = is('濃湯|白醬|焗|南瓜|奶油');
+  const sauce = curry ? ['#d9962a', 'gCurry'] : hot ? ['#c23a1a', 'gHot'] : dark ? ['#6d3516', 'gSoy'] : cream ? ['#f0cf86', 'gCream'] : is('紅豆') ? ['#7a2028', 'gBean'] : ['#e7c069', 'gBroth'];
+  const rim = ['#2d6f93', '#c3223a', '#3f8a63'][seed % 3];
+  const garnish = () => tops.map(k => TOP[k](r)).join('') || (is('湯圓|紅豆|綠豆|豆花|甜') ? '' : scallion(r, 9, 78));
+  const next = mains.length ? mixer(mains.filter(m => m[0] !== 'sunny')) : null, can = next && mains.some(m => m[0] !== 'sunny');
+  const lay = (n, R) => can ? spread(n, R, (x, y) => PIECE[next()](x, y, r)) : '';
+  let o;
+  if (dump) o = plate(...PLATES[1 + seed % 3]) + dumplings(r) + scallion(r, 10, 60);
+  else if (wet && !is('乾拌|滷味')) {
+    const porridge = is('粥');
+    o = bowl(rim, porridge ? '#f7efdf' : `url(#${sauce[1]})`) + (porridge ? rice(r, 116, 70) : '');
+    for (let i = 0; i < 16; i++) { const [x, y] = spot(r, 108); o += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(3 + r() * 6)}" fill="#fff3c4" opacity=".35"/>`; }
+    if (noodle) o += noodles(r, 96, '#fbe7b0', '#c99b48');
+    o += lay(noodle ? 9 : mains.length > 2 ? 17 : 14, noodle ? 70 : 90) + garnish();
+  } else if (bowlRice) {
+    const mixed = is('炒飯|燉飯|油飯');
+    o = mixed ? plate(...PLATES[seed % 5]) + `<circle cx="152" cy="157" r="97" fill="#241008" opacity=".3"/>` + rice(r, 96, 190) : bowl(rim, '#f3ebdd') + rice(r, 118, 200);
+    if (!mixed && (dark || hot || curry)) o += fl(blob(150, 152, 82, 78, 0, r, .12, 13), sauce[0], .72);
+    o += `<g transform="translate(150 150) scale(${mixed ? .6 : .92}) translate(-150 -150)">` + lay(mixed ? 26 : 17, mixed ? 128 : 72) + '</g>' + garnish();
+  } else if (noodle) {
+    o = plate(...PLATES[seed % 5]) + fl(blob(152, 158, 98, 94, 0, r, .06, 14), '#241008', .3) + noodles(r, 94, is('冬粉|米粉|河粉|粿條|粄條|米苔目') ? '#fffaf0' : '#fbdc92', is('冬粉|米粉|河粉|粿條|粄條|米苔目') ? '#cdbf9f' : '#c08a37') + lay(12, 58) + garnish();
+  } else if (is('烘蛋|蛋餅|煎蛋|歐姆蛋|玉子燒|菜脯蛋|蔥蛋|蚵仔煎|煎餅|蔥油餅|披薩|大阪燒')) o = omelette(r, false) ;
+  else if (is('蒸.*魚|魚.*蒸|(煎|烤|燒|炸).*魚(?!片|塊|丸)|鱸魚|虱目魚|黃魚|吳郭魚|秋刀魚') && !is('魚香|鮭魚|鮪魚|魷魚|章魚')) o = plate(...PLATES[[0, 1, 3][seed % 3]]) + (dark || hot ? fl(blob(150, 152, 100, 72, -.4, r, .1, 13), sauce[0], .8) : '') + wholeFish(r) + `<g transform="translate(150 146) scale(.62) translate(-150 -150)">${TOP.ginger(r)}${scallion(r, 20, 84)}${TOP.chili(r)}</g>`;
+  else if (can || mains.length) {
+    const pale = ['tofu', 'sprout', 'cauli', 'squid', 'cabbage', 'egg', 'radish', 'fish'].indexOf(mains[0][0]) >= 0, deep = ['beef', 'mush', 'eggplant', 'weed', 'mince', 'rib'].indexOf(mains[0][0]) >= 0;
+    o = plate(...PLATES[pale ? 1 + seed % 3 : deep ? [0, 3, 4][seed % 3] : seed % 5]);
+    if (dark || hot || curry) o += fl(blob(150, 153, 100, 96, 0, r, .08, 14), sauce[0], .85) + st('M84 108Q104 78 140 70', '#fff', 4, .3);
+    o += lay(mains[0][0] === 'sprout' || mains[0][0] === 'bean' ? 48 : 29, 82) + garnish();
+  } else o = pot(r);
+  if (weight.sunny) o += can ? PIECE.sunny(178, 126, r) : `<g transform="translate(150 150) scale(1.700) translate(-150 -150)">${PIECE.sunny(127, 140, r)}${PIECE.sunny(174, 162, r)}</g>`;
+  return drawn[key] = o;
+}
+
+/* ---------- 記在這支手機上的小東西 ---------- */
+const keep = {
+  get(k) { try { return localStorage.getItem('table-' + k); } catch (e) { return null; } },
+  set(k, v) { try { v == null ? localStorage.removeItem('table-' + k) : localStorage.setItem('table-' + k, v); } catch (e) {} }
+};
+let device = keep.get('device');
+if (!/^[a-z0-9]{12,40}$/.test(device || '')) {
+  device = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(36).padStart(2, '0')).join('');
+  keep.set('device', device);
+}
+
+/* ---------- 跟後端說話 ---------- */
+const OFFLINE = '連線不順，請再試一次';
+function call(body) {
+  const json = JSON.stringify(Object.assign({device}, body));
+  return new Promise((yes, no) => {
+    const done = t => {
+      let r;
+      try { r = JSON.parse(t); } catch (e) { return no(new Error(OFFLINE)); }
+      r.ok ? yes(r) : no(new Error(r.error));
+    };
+    const lost = () => no(new Error(OFFLINE));
+    if (window.google && google.script && google.script.run) google.script.run.withSuccessHandler(done).withFailureHandler(lost).api(json);
+    else fetch('api', {method: 'POST', body: json}).then(r => r.text()).then(done, lost);
+  });
+}
+
+let S = null, seen = '', turn = 0, busy = 0, drag = null;
+function apply(state) {
+  if (drag && drag.on || Object.keys(waiting).length) return;
+  const t = JSON.stringify(state);
+  if (t === seen) return;
+  seen = t;
+  S = state;
+  render();
+  fetchPhotos();
+}
+async function refresh() {
+  const mine = turn;
+  try {
+    const r = await call({do: 'state'});
+    if (mine === turn && !busy) apply(r.state);
+  } catch (e) {
+    if (!S) { $('waitText').innerHTML = '<p>' + esc(e.message) + '</p><p style="margin-top:14px"><button class="btn" type="button" data-do="retry">再試一次</button></p>'; }
+  }
+}
+async function act(body, msg) {
+  const mine = ++turn;
+  busy++;
+  try {
+    const r = await call(body);
+    busy--;
+    if (mine === turn) apply(r.state);
+    if (msg) toast(msg); else $('toast').textContent = '';
+    return true;
+  } catch (e) {
+    busy--;
+    toast(e.message, true);
+    seen = '';
+    refresh();
+    return false;
+  }
+}
+let toastOff;
+function toast(msg, bad) {
+  const t = $('toast'), open = document.querySelectorAll('dialog[open]'), host = open[open.length - 1] || document.body;
+  if (t.parentNode !== host) host.append(t);
+  t.className = bad ? 'bad' : '';
+  t.textContent = msg;
+  clearTimeout(toastOff);
+  toastOff = setTimeout(() => { t.textContent = ''; }, bad ? 5000 : 2600);
+}
+
+/* ---------- 照片 ---------- */
+const photos = {};
+const isArt = id => /^art:/.test(id) && Object.prototype.hasOwnProperty.call(ART, id.slice(4));
+function photoHtml(p, uid, name) {
+  const jpg = 'data:image/jpeg;base64,' + p.jpg;
+  if (!p.mask) return `<img src="${esc(jpg)}" alt="${esc(name)}">`;
+  const w = Number(p.w) || 1, h = Number(p.h) || 1;
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(name)}"><mask id="${uid}" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}"><image href="data:image/jpeg;base64,${esc(p.mask)}" width="${w}" height="${h}" preserveAspectRatio="none"/></mask><image href="${esc(jpg)}" width="${w}" height="${h}" preserveAspectRatio="none" mask="url(#${uid})"/></svg>`;
+}
+function pic(d, where) {
+  if (isArt(d.photo)) return `<div class="pic"><svg viewBox="0 0 300 300" role="img" aria-label="${esc(d.name)}">${art(d.photo.slice(4))}</svg></div>`;
+  if (!d.photo) return `<div class="pic"><svg viewBox="0 0 300 300" role="img" aria-label="${esc(d.name)}">${autoArt(d.name, d.ingredients || '')}</svg></div>`;
+  const p = photos[d.photo];
+  return `<div class="pic">${p ? photoHtml(p, 'm-' + where + '-' + esc(d.id), d.name) : '<div class="wait"></div>'}</div>`;
+}
+let fetching = false;
+async function fetchPhotos() {
+  if (fetching) return;
+  const live = S.dishes.map(d => d.photo).filter(id => id && !isArt(id));
+  try {
+    Object.keys(localStorage).filter(k => k.indexOf('table-photo-') === 0 && live.indexOf(k.slice(12)) < 0).forEach(k => localStorage.removeItem(k));
+  } catch (e) {}
+  let hit = false;
+  live.filter(id => !photos[id]).forEach(id => {
+    const t = keep.get('photo-' + id);
+    if (t) { try { photos[id] = JSON.parse(t); hit = true; } catch (e) {} }
+  });
+  if (hit) render();
+  const need = live.filter(id => !photos[id]).slice(0, 6);
+  if (!need.length) return;
+  fetching = true;
+  let got = 0;
+  try {
+    const r = await call({do: 'photos', ids: need});
+    Object.keys(r.photos).forEach(id => { photos[id] = r.photos[id]; got++; keep.set('photo-' + id, JSON.stringify(r.photos[id])); });
+  } catch (e) {}
+  fetching = false;
+  if (got) { render(); fetchPhotos(); }
+}
+
+/* ---------- 畫面 ---------- */
+const STATE = [['today', '今天煮'], ['open', '可敲碗'], ['off', '今天沒有']];
+const STATUS = {'': '等闆娘回覆', ok: '會煮', done: '煮好了', no: '這次不行'};
+const BOWL = '<svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><use href="#bowl"/></svg>';
+let tab = 'today';
+
+function paint(el, html) {
+  if (el._html === html) return;
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el._html = html;
+  el.innerHTML = html;
+  if (k) { const again = el.querySelector('[data-k="' + CSS.escape(k) + '"]'); if (again) again.focus({preventScroll: true}); }
+}
+const dayText = (d, long) => { const p = d.split('-').map(Number), t = new Date(p[0], p[1] - 1, p[2]); return p[1] + ' 月 ' + p[2] + ' 日' + (long ? ' 星期' + '日一二三四五六'[t.getDay()] : ''); };
+const groupOf = id => S.knocks.find(g => g.dish === id);
+
+/* ---------- 評分 ---------- */
+const RANKS = [['SSR', '超好吃'], ['SR', '很好吃'], ['R', '好吃'], ['N', '普通']];
+const rankTag = r => `<span class="rank ${esc(r)}">${esc(r)}</span>`;
+function rateItem(d) {
+  const t = d.today;
+  return `<li>${pic(d, 'r')}<div><p class="name">${esc(d.name)}</p><p class="hint">${t ? '今天 ' + t.count + ' 人評分' + (t.count > 1 ? '，平均 ' : ' ') + rankTag(t.rank) : '還沒有人評分'}</p></div><div class="ranks" role="group" aria-label="${esc(d.name)}的評分">${RANKS.map(([r, say]) => `<button type="button" class="${r}" data-do="rate" data-id="${esc(d.id)}" data-v="${r}" data-k="rk${r}${esc(d.id)}" aria-pressed="${d.mine === r}"><b>${r}</b><span>${say}</span></button>`).join('')}</div></li>`;
+}
+/* 評分特效：SSR 金光四射浮出美味、SR 金色光流繞著圓桌盤旋、R 菜刀連切，N 沒有。點一下或幾秒後自動關閉 */
+const some = (n, draw) => Array.from({length: n}, (_, i) => draw(i)).join('');
+const near = (a, b) => a + Math.random() * (b - a);
+const ROOM = `<svg class="draw" viewBox="0 0 100 178" aria-hidden="true"><defs><pattern id="lattice" width="6.4" height="6.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H6.4M0 0V6.4" stroke="#7a430b" stroke-width="1.5" fill="none"/></pattern><linearGradient id="wood"><stop offset="0" stop-color="#6b3608"/><stop offset=".3" stop-color="#c98222"/><stop offset=".62" stop-color="#b06d18"/><stop offset="1" stop-color="#5d2e06"/></linearGradient><radialGradient id="linen"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#fff8d8"/><stop offset="1" stop-color="#f3d58a"/></radialGradient></defs>${[-164, 76].map(x => `<g opacity=".75"><rect x="${x}" y="-90" width="188" height="142" fill="#f6c94e"/><rect x="${x}" y="-90" width="188" height="142" fill="url(#lattice)"/><rect x="${x}" y="-90" width="188" height="142" fill="none" stroke="#6b3a0a" stroke-width="3"/><path d="M${x} 60H${x + 188}M${x} 66H${x + 188}" stroke="#8a5210" stroke-width="1.6"/></g>`).join('')}<path d="M-170 142H270M-170 158H270M-170 182H270M20 142L-60 240M80 142L160 240M-30 142L-190 240M130 142L290 240" stroke="#7a430b" stroke-width=".8" opacity=".6"/><path d="M3 128V166Q3 182 50 182T97 166V128Z" fill="url(#wood)"/><path d="M18 138V174M34 141V179M50 142V181M66 141V179M82 138V174" stroke="#6b3608" stroke-width=".7" opacity=".6"/><ellipse cx="50" cy="128" rx="48.5" ry="13" fill="url(#linen)" stroke="#d9a94a" stroke-width=".8"/></svg>`;
+
+const TABLE = '<svg class="draw" viewBox="0 0 100 178" aria-hidden="true"><path d="M-220 -40L330 -12M-220 8L330 36M-220 60L330 88M-220 118L330 146M-220 182L330 210M-176 -60L-214 260M-118 -60L-146 260M-60 -60L-78 260M-4 -60L-10 260M52 -60L58 260M110 -60L126 260M168 -60L194 260M226 -60L262 260" stroke="#d29a6c" stroke-width=".7" opacity=".55" fill="none"/><ellipse cx="50" cy="114" rx="37" ry="31" fill="#2a100a" opacity=".45"/><path d="M17 92V108Q19 138 50 138T83 108V92Z" fill="#b9a48f"/><path d="M22 106V122M29 114V130M38 119V136M50 121V138M62 119V136M71 114V130M78 106V122" stroke="#8d7663" stroke-width="1" fill="none"/><ellipse cx="50" cy="92" rx="33" ry="29.7" fill="#fffaf0" stroke="#e6d3b4" stroke-width=".8"/></svg>';
+const DISC = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="22.4" cy="21" r="17" fill="#a9bfcf"/><circle cx="19.6" cy="19.6" r="17.6" fill="#fff" stroke="#8fa9bb" stroke-width=".8"/><circle cx="19.6" cy="19.6" r="15.4" fill="none" stroke="#cfdde6" stroke-width=".8"/><path d="M19.6 9V13M19.6 26V30M9 19.6H13M26 19.6H30M12 12L15 15M24 24L27 27M27 12L24 15M12 27L15 24" stroke="#e2ebf0" stroke-width="1.2" stroke-linecap="round"/></svg>';
+const knife = (o, late) => `<svg class="knife" viewBox="0 0 100 178" aria-hidden="true" style="--o:${o};--d:${late}s"><path d="M35 62L68 48V92L35 109Z" fill="#27304d"/><path d="M35 78L68 63V71L35 87ZM35 93L68 78V81L35 97Z" fill="#dfe8f4"/><path d="M35 105.4L68 88.6V92L35 109Z" fill="#fff"/><path d="M68 53L98 38L100 44L68 60Z" fill="#7a4522"/><path d="M80 40Q88 33 95 37L99 46Q97 53 89 55Q82 57 79 51Z" fill="#ffd9b8" stroke="#d9a37c" stroke-width=".6"/><path d="M82 45L88 53M86 42L92 52M90 40L96 49" stroke="#d9a37c" stroke-width=".8" stroke-linecap="round"/><path d="M95 34L330 -77V19L100 51Z" fill="#fff" stroke="#c4d6e4" stroke-width=".8"/></svg>`;
+const KITCHEN = `<div class="draw kitchen"><svg viewBox="0 0 100 178" aria-hidden="true"><path d="M-160 128H260V300H-160Z" fill="#8a4f22"/><path d="M-10 114L112 108L126 134L-24 141Z" fill="#e2b06c"/><path d="M-24 141L126 134V141L-24 149Z" fill="#b57d3d"/><path d="M0 120L112 114M-8 129L118 122" stroke="#cf9a55" stroke-width="1"/><path d="M52 85Q90 78 116 81V118.6Q90 124 52 118Z" fill="#fff"/><path d="M52 108Q90 113 116 109V118.6Q90 124 52 118Z" fill="#d5e2ea"/><path d="M112 80.6Q125 80 130 87V111Q126 119 112 119.2Z" fill="#9ccc6a"/><ellipse cx="52" cy="101.5" rx="8" ry="16.6" fill="#fff" stroke="#a9bfcf" stroke-width=".8"/></svg>${knife(.22, .05)}${knife(.45, .025)}${knife(1, 0)}</div>`;
+
+/* 盤旋的光流：先把發光的弧線畫成一張圖存起來，播放時只要轉動它，手機也跑得順 */
+const lights = {};
+function light(kind) {
+  if (lights[kind]) return lights[kind];
+  const n = 720, box = lights[kind] = document.createElement('canvas'), ctx = box.getContext('2d'), thin = kind === 'thread';
+  box.className = thin ? 'thread' : 'stream';
+  box.width = box.height = n;
+  ctx.translate(n / 2, n / 2);
+  ctx.globalCompositeOperation = 'lighter';
+  /* 桌子的半徑是 33，畫布半徑是 125，光流從桌邊開始往外繞 */
+  const arms = thin ? 26 : 2, hairs = thin ? 1 : 22, edge = 36 / 125 * n / 2;
+  for (let a = 0; a < arms; a++) for (let h = 0; h < hairs; h++) {
+    const off = hairs > 1 ? h / (hairs - 1) - .5 : 0, from = thin ? near(0, 6.28) : a * 3.3 + (kind === 'far' ? 1.5 : 0) + near(-.12, .12);
+    const span = thin ? near(.7, 2.3) : near(3.3, 4), start = thin ? edge * near(1, 2.9) : edge * (kind === 'far' ? 1.75 : 1.16), climb = thin ? edge * near(.05, .3) : edge * (kind === 'far' ? 1.5 : 1.15), fat = edge * (kind === 'far' ? .8 : .42), bright = near(.45, 1), steps = 40;
+    for (let i = 0; i < steps; i++) {
+      const u = i / steps, v = (i + 1) / steps, body = Math.pow(Math.sin(Math.PI * Math.pow((u + v) / 2, .75)), .8);
+      const at = w => { const r = start + climb * Math.pow(w, 1.4) + off * fat * (.25 + 1.5 * Math.sin(Math.PI * w)); return [Math.cos(from + span * w) * r, Math.sin(from + span * w) * r]; };
+      const p = at(u), q = at(v);
+      (thin ? [[5, 'rgba(255,186,50,', .25], [1.6, 'rgba(255,240,170,', .95]] : [[11, 'rgba(255,206,84,', .15], [2, 'rgba(255,250,215,', .55]]).forEach(pen => {
+        ctx.lineWidth = pen[0] * (.35 + .65 * body);
+        ctx.strokeStyle = pen[1] + (pen[2] * body * bright).toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.moveTo(p[0], p[1]);
+        ctx.lineTo(q[0], q[1]);
+        ctx.stroke();
+      });
+    }
+  }
+  /* 縮小再放大疊回去，就會暈出柔和的光 */
+  [[90, .75], [36, thin ? .3 : 1]].forEach(([size, much]) => {
+    const soft = document.createElement('canvas');
+    soft.width = soft.height = size;
+    const pen = soft.getContext('2d');
+    pen.drawImage(box, 0, 0, size, size);
+    pen.globalCompositeOperation = 'source-in';
+    pen.fillStyle = '#ffbe3c';
+    pen.fillRect(0, 0, size, size);
+    ctx.globalAlpha = much;
+    ctx.drawImage(soft, -n / 2, -n / 2, n, n);
+  });
+  return box;
+}
+/* 打開頁面後有空時先畫好，按下 SR 時才不會卡一下 */
+['thread', 'near', 'far'].forEach((kind, i) => setTimeout(light, 2500 + i * 400, kind));
+const SHOW = {
+  SSR: {ms: 5200, shake: [20, 560, 80], draw: d => `<div class="scene">${ROOM}</div><div class="dim"></div><div class="scene"><div class="beams"></div><div class="core"></div>${pic(d, 'win')}<div class="core blaze"></div>${some(22, i => `<i style="--a:${Math.round(i * 360 / 22 + near(0, 12))}deg;--far:${Math.round(near(38, 78))}vmin;--s:${Math.round(near(12, 34))}px;--d:${near(.7, 2.2).toFixed(2)}s;--c:${['#ffffff', '#fff6c4', '#ffe14d'][i % 3]}"></i>`)}<p class="yum"><b>美</b><b>味</b><span>Delicious</span></p><p class="name">${rankTag('SSR')}${esc(d.name)}</p></div><div class="flash"></div>`},
+  SR: {ms: 5600, shake: [15, 2050, 40, 620, 60], draw: d => `<div class="scene">${TABLE}</div><div class="gild"></div><div class="scene"><div class="glint"></div><div class="vortex"></div>${some(14, i => `<i style="--x:${Math.round(near(-12, 104))}%;--y:${Math.round(i * 7 + near(-3, 5))}%;--s:calc(${near(4, 13).toFixed(1)}*var(--u));--t:${near(1.7, 3).toFixed(2)}s;--d:${near(1, 2.4).toFixed(2)}s"></i>`)}${pic(d, 'win')}<div class="glint unveil"></div><p class="word">SR</p><p class="name">${esc(d.name)}</p></div><div class="flash"></div>`},
+  R: {ms: 3700, shake: some(8, () => '18,162,').split(',').slice(0, 15).map(Number).concat([160, 60]), draw: d => `<div class="lines"></div><div class="scene">${KITCHEN}${some(16, i => `<div class="slice" style="--d:${(.12 + i * .09).toFixed(2)}s">${DISC}</div>`)}</div><div class="slash"></div><div class="scene">${some(12, i => `<div class="ring" style="--a:${i * 30 + 8}deg;--far:${Math.round(near(44, 74))}vmin;--d:${near(1.7, 1.9).toFixed(2)}s">${DISC}</div>`)}${pic(d, 'win')}<p class="word">R</p><p class="name">${esc(d.name)}</p></div><div class="flash"></div>`}
+};
+let winOff, winAt = 0;
+function celebrate(d, rank) {
+  const box = $('win'), fx = SHOW[rank];
+  clearTimeout(winOff);
+  box.className = rank;
+  box.hidden = false;
+  box.innerHTML = fx.draw(d);
+  const eye = box.querySelector('.vortex');
+  if (eye) eye.append(light('thread'), light('near'), light('far'));
+  winAt = Date.now();
+  if (navigator.vibrate) navigator.vibrate(fx.shake);
+  winOff = setTimeout(winBye, fx.ms);
+}
+function winBye() {
+  const box = $('win');
+  clearTimeout(winOff);
+  box.classList.add('bye');
+  winOff = setTimeout(() => { box.hidden = true; box.innerHTML = ''; }, 300);
+}
+$('win').addEventListener('click', () => { if (Date.now() - winAt > 500) winBye(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('win').hidden) winBye(); });
+
+/* 圓框外圈的細線和四個小菱形，取自卡牌的花紋 */
+const SIGIL = '<svg class="sigil" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" opacity=".65"/><path d="M100 -4L104 1L100 6L96 1ZM204 100L199 104L194 100L199 96ZM100 194L104 199L100 204L96 199ZM6 100L1 104L-4 100L1 96Z" fill="#fff"/></svg>';
+function plateItem(d, where) {
+  const g = groupOf(d.id), n = g ? g.count : 0, mine = g && g.mine;
+  const foot = d.state === 'off' ? '<p class="offtag">今天沒有</p>'
+    : `<button class="btn${mine ? ' on' : ''}" type="button" data-do="knock" data-id="${esc(d.id)}" data-k="${where + esc(d.id)}" aria-pressed="${!!mine}" aria-label="${mine ? '收回敲碗' : '敲碗'}：${esc(d.name)}">${BOWL}${mine ? '已敲碗' : '敲碗'}</button>`;
+  const score = where === 't' ? d.today : d.ever, glow = score && d.state !== 'off' && SHOW[score.rank] ? score.rank : '';
+  const plate = `<div class="hold${glow ? ' halo-on ' + glow : ''}">${glow ? SIGIL : ''}${pic(d, where)}${glow ? '<b class="gloss"></b><i class="spark"></i><i class="spark"></i><i class="spark"></i>' : ''}${score ? rankTag(score.rank) : ''}</div>`;
+  return `<li class="${d.state === 'off' ? 'off' : ''}">${plate}<p class="name">${esc(d.name)}</p>${d.note ? `<p class="note">${esc(d.note)}</p>` : ''}${foot}<p class="count">${n ? '今日已敲 ' + n + ' 碗' : ''}</p></li>`;
+}
+function plates(list, where, none) {
+  return list.length ? `<ul class="plates">${list.map(d => plateItem(d, where)).join('')}</ul>` : `<p class="empty">${none}</p>`;
+}
+const label = g => { const d = g.dish && S.dishes.find(x => x.id === g.dish); return d ? d.name : g.text; };
+function board() {
+  if (!S.knocks.length) return '<p class="empty">今天還沒有人敲碗，來當第一個。</p>';
+  return '<ul class="board">' + S.knocks.map(g => `<li><div><p class="what">${esc(label(g))}</p><p class="sub">${g.dish ? '菜單上的菜' : '許願'}${g.mine && !g.dish ? ` <button class="btn line small" type="button" data-do="unwish" data-id="${esc(g.id)}" data-k="uw${esc(g.id)}">收回</button>` : ''}</p></div><div class="right"><span class="bowls">${BOWL.repeat(Math.min(g.count, 4))}${g.count > 1 ? '<span>' + g.count + ' 碗</span>' : ''}</span><span class="pill ${esc(g.status)}">${STATUS[g.status] || STATUS['']}</span></div></li>`).join('') + '</ul>';
+}
+/* 同一種食材的不同叫法 */
+const ALIAS = [['雞蛋', '蛋'], ['青蔥', '蔥', '蔥花'], ['蒜頭', '大蒜', '蒜'], ['薑', '老薑', '生薑'], ['紅蘿蔔', '胡蘿蔔'], ['番茄', '蕃茄'], ['馬鈴薯', '洋芋'], ['白蘿蔔', '蘿蔔', '菜頭']];
+const nameKey = n => { const t = String(n).normalize('NFKC').replace(/\s/g, '').toLowerCase(), a = ALIAS.find(l => l.indexOf(t) >= 0); return a ? a[0] : t; };
+/* 同名的食材併成一行，再和冰箱比對，讓買菜的人只看一次 */
+function basket() {
+  const out = [];
+  S.items.forEach(it => {
+    const key = nameKey(it.name);
+    let b = out.find(x => x.key === key);
+    if (!b) out.push(b = {key, name: it.name, ids: [], qty: [], from: [], bought: true});
+    b.ids.push(it.id);
+    if (it.qty) b.qty.push(it.qty);
+    const d = S.dishes.find(x => x.id === it.dish);
+    if (d) b.from.push(d.name);
+    b.bought = b.bought && it.bought;
+  });
+  out.forEach(b => { b.ice = fridge(b.key, b.qty); });
+  return out;
+}
+/* 份量拆成數字和單位：5顆、半顆、兩根、1/2顆、1斤半。「少許」這類回傳 null */
+const HAN = {半: .5, 一: 1, 二: 2, 兩: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10};
+function amount(q) {
+  const m = String(q).normalize('NFKC').replace(/\u2044/g, '/').trim().match(/^([半一二兩三四五六七八九十]|\d+(?:\.\d+)?(?:\/[1-9]\d*)?)\s*((?![一二三四五六七八九十])[^\d半]*)(半?)$/);
+  if (!m || /^[些點]/.test(m[2])) return null;
+  const f = m[1].split('/'), n = HAN[m[1]] || (f[1] ? f[0] / f[1] : Number(f[0]));
+  return {n: n + (m[3] ? .5 : 0), unit: m[2].trim()};
+}
+const sayQty = (n, unit) => /^(公?克|g|ml|毫升|cc)$/i.test(unit) ? Math.round(n * 10) / 10 + unit : n === .5 ? '半' + unit : n % 1 === .5 ? Math.floor(n) + unit + '半' : Math.round(n * 100) / 100 + unit;
+/* 單位一樣就加總：2根、1根 變成 3根；半顆、半顆 變成 1顆 */
+function addUp(list) {
+  const sums = [], rest = [];
+  list.forEach(q => {
+    const m = amount(q);
+    if (!m) { if (rest.indexOf(q) < 0) rest.push(q); return; }
+    const same = sums.find(x => x.unit === m.unit);
+    same ? same.n += m.n : sums.push(m);
+  });
+  return sums.map(x => sayQty(x.n, x.unit)).concat(rest).join(' ＋ ');
+}
+/* 可以互相換算的單位 */
+const SCALE = [['重', 1, /^(公?克|g)$/i], ['重', 1000, /^(公斤|kg)$/i], ['重', 600, /^台?斤$/], ['重', 37.5, /^兩$/], ['量', 1, /^(毫升|ml|cc|c\.c\.)$/i], ['量', 1000, /^(公升|升|l)$/i], ['顆', 1, /^[顆個粒]$/], ['根', 1, /^[根條支]$/], ['份', 1, /^人?份$/]];
+const scaleOf = unit => SCALE.find(x => x[2].test(unit)) || [unit, 1];
+/* 換成冰箱用的單位；只寫數字就直接套用，換算不了（1把 和 3根）回傳 null */
+function toUnit(a, unit) {
+  const from = scaleOf(a.unit || unit), to = scaleOf(unit);
+  return from[0] === to[0] ? {n: a.n * from[1] / to[1], unit} : null;
+}
+const inUnit = (qty, unit) => { const a = unit && amount(qty), b = a && toUnit(a, unit); return b ? sayQty(b.n, unit) : qty; };
+/* 冰箱沒登記過回傳 null；登記過就一律用冰箱的單位來算：
+   text 要用多少、have 現有多少、short 還差多少、buy 要不要買、clash 單位對不起來 */
+function fridge(key, need) {
+  const rows = (S.stock || []).filter(r => nameKey(r.name) === key).map(r => ({qty: r.qty, a: amount(r.qty)}));
+  if (!rows.length) return null;
+  const asks = need.map(amount).filter(Boolean), counted = rows.filter(r => r.a);
+  const main = counted.find(r => asks.some(a => toUnit(a, r.a.unit))) || counted[0], unit = main ? main.a.unit : '';
+  const want = [], rest = need.filter((q, i) => !amount(q) && need.indexOf(q) === i);
+  asks.forEach(a => { const c = toUnit(a, unit) || a, w = want.find(x => x.unit === c.unit); w ? w.n += c.n : want.push({n: c.n, unit: c.unit}); });
+  const say = list => list.map(w => sayQty(w.n, w.unit)), text = say(want).concat(rest).join(' ＋ ');
+  const live = rows.filter(r => !r.a || r.a.n > 0), have = addUp(live.map(r => r.qty).filter(Boolean));
+  const fits = want.find(w => w.unit === unit), clash = !!(unit && want.length && !fits);
+  if (!live.length) return {unit, text, have: '', short: text, buy: true, clash};
+  if (clash || !fits || live.some(r => !r.a)) return {unit, text, have, short: '', buy: false, clash};
+  const got = live.reduce((n, r) => { const c = toUnit(r.a, unit); return n + (c ? c.n : 0); }, 0);
+  /* 只比單位相同的部分；其他單位的（例如還沒改過來的 2根）先當作有 */
+  const left = fits.n - got, buy = left > .001;
+  return {unit, text, have, short: buy ? sayQty(left, unit) : '', buy, clash};
+}
+
+/* ---------- 份量：減、數字、加、單位（點一下可以改） ---------- */
+const UNITS = ['份', '顆', '根', '把', '包', '盒', '瓶', '罐', '塊', '片', '克', '公斤'];
+const jump = unit => /^(公?克|g|毫升|ml|cc)$/i.test(unit) ? 50 : 1;
+/* 「少許」這類沒有數字的，留在 text，畫面上顯示成淡色提示 */
+const splitQty = qty => { const a = amount(qty); return a ? {n: a.n, unit: a.unit || '份', text: ''} : {n: '', unit: '份', text: qty || ''}; };
+function stepHtml(key, q, name, id) {
+  const k = esc(key), who = esc(name);
+  return `<span class="step" role="group" aria-label="${who}的份量" data-step="${k}" data-unit="${esc(q.unit)}" data-text="${esc(q.text || '')}"${id ? ` data-id="${esc(id)}"` : ''}><button type="button" data-do="bump" data-by="-1" data-k="b-${k}" aria-label="${who}減少">−</button><input class="num" inputmode="decimal" autocomplete="off" maxlength="8" value="${esc(q.n)}" placeholder="${esc(q.text || '')}" data-k="bn${k}" aria-label="${who}的數量"><button type="button" data-do="bump" data-by="1" data-k="b+${k}" aria-label="${who}增加">＋</button><button type="button" class="unit" data-do="unitAsk" data-k="bu${k}" aria-label="單位是${esc(q.unit)}，點一下修改">${esc(q.unit)}</button></span>`;
+}
+const stepAt = key => document.querySelector('[data-step="' + CSS.escape(key) + '"]');
+function readStep(el) {
+  const v = el.querySelector('.num').value.trim(), a = amount(v), unit = el.dataset.unit;
+  if (a) return {n: Math.round(a.n * 100) / 100, unit: a.unit || unit, text: ''};
+  return {n: '', unit, text: v || el.dataset.text};
+}
+const qtyText = q => q.n === '' ? q.text : q.n + q.unit;
+function writeStep(el, q) {
+  const box = el.querySelector('.num'), u = el.querySelector('.unit');
+  el.dataset.unit = q.unit;
+  el.dataset.text = q.text || '';
+  box.value = q.n;
+  box.placeholder = q.text || '';
+  u.textContent = q.unit;
+  u.setAttribute('aria-label', '單位是' + q.unit + '，點一下修改');
+  if (el.dataset.id) { box.defaultValue = box.value; queueStock(el.dataset.id, qtyText(q)); }
+}
+const freshStep = (box, key, name) => { $(box).innerHTML = stepHtml(key, {n: 1, unit: '份'}, name); };
+/* 連按加減時先改畫面，停手後再一次存檔 */
+const waiting = {};
+let gently = false;
+function queueStock(id, qty) {
+  const row = S.stock.find(r => r.id === id);
+  if (!row || row.qty === qty) return;
+  S = Object.assign({}, S, {stock: S.stock.map(r => r === row ? Object.assign({}, r, {qty}) : r)});
+  seen = '';
+  turn++;
+  if (waiting[id]) clearTimeout(waiting[id].timer); else busy++;
+  waiting[id] = {item: {id, name: row.name, qty}, timer: setTimeout(() => saveWaiting(id), 700)};
+  /* 打完數字緊接著點按鈕時，晚一點再重畫，按鈕才不會點不到 */
+  if (gently) setTimeout(render, 300); else render();
+}
+function endWaiting(id) {
+  const w = waiting[id];
+  if (!w) return null;
+  clearTimeout(w.timer);
+  delete waiting[id];
+  busy--;
+  return w.item;
+}
+function saveWaiting(id) { const item = endWaiting(id); if (item) act({do: 'saveStock', item}); }
+document.addEventListener('focusout', e => { if (e.target.classList.contains('num')) setTimeout(render, 300); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) Object.keys(waiting).forEach(saveWaiting); });
+let unitFor = '';
+function setUnit(unit) {
+  const el = stepAt(unitFor);
+  $('unitDlg').close();
+  if (!el) return;
+  const q = readStep(el), same = q.n !== '' && toUnit({n: q.n, unit: q.unit}, unit);
+  el.dataset.own = '1';
+  writeStep(el, {n: q.n === '' ? 1 : same ? Math.round(same.n * 100) / 100 : q.n, unit, text: ''});
+}
+/* 冰箱裡登記過的品項，用的是什麼單位 */
+function iceUnit(name) {
+  const row = (S.stock || []).find(r => nameKey(r.name) === nameKey(name)), a = row && amount(row.qty);
+  return row ? (a && a.unit) || '份' : '';
+}
+const seg = (cls, list, now, what, extra) => `<div class="seg ${cls}" role="group" aria-label="狀態">${list.map(([v, t]) => `<button type="button" data-do="${what}" data-v="${v}" ${extra} data-k="${what + v + extra.replace(/[^\w]/g, '')}" aria-pressed="${v === now}">${t}</button>`).join('')}</div>`;
+
+function render() {
+  if (!S) return;
+  $('v-wait').hidden = true;
+  ['today', 'menu', 'shop', 'boss'].forEach(t => { $('v-' + t).hidden = t !== tab; });
+  document.querySelectorAll('[data-tab]').forEach(b => b.dataset.tab === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+
+  const today = S.dishes.filter(d => d.state === 'today');
+  const upDay = (S.updated || '').slice(0, 10), old = upDay && upDay !== S.day;
+  if (tab === 'today') {
+    $('todayDate').textContent = dayText(S.day, true);
+    $('stale').hidden = !old;
+    if (old) $('stale').textContent = '闆娘今天還沒更新菜單，這是 ' + dayText(upDay) + '的菜。';
+    paint($('todayPlates'), plates(today, 't', '今天的菜還沒決定，到「闆娘招牌」敲碗吧。'));
+    paint($('board1'), board());
+    $('rateBand').hidden = !today.length;
+    paint($('rateList'), '<ul class="rates">' + today.map(rateItem).join('') + '</ul>');
+  }
+  if (tab === 'menu') {
+    paint($('menuPlates'), plates(S.dishes, 'm', '菜單還是空的，先在下面許願吧。'));
+    paint($('board2'), board());
+  }
+  if (tab === 'shop') {
+    const all = basket(), list = all.filter(b => !b.ice || b.ice.buy), have = all.filter(b => b.ice && !b.ice.buy), left = list.filter(b => !b.bought).length;
+    $('shopFor').textContent = today.length ? today.map(d => d.name).join('、') : '';
+    $('shopLeft').textContent = !all.length ? '' : !list.length ? '冰箱都有，今天不用買。' : left ? '還有 ' + left + ' 樣要買，買到就打勾。' : '全部買齊了。';
+    paint($('shopList'), all.length ? '<ul class="shop">' + list.map(b => `<li><label class="${b.bought ? 'got' : ''}"><input type="checkbox" data-ids="${esc(b.ids.join(','))}" data-k="s${esc(b.ids[0])}" ${b.bought ? 'checked' : ''}><span><b>${esc(b.name)}</b>${b.from.length ? '<small>' + esc(b.from.join('、')) + '</small>' : ''}${b.ice ? `<small style="display:block">${b.ice.have ? '冰箱有 ' + esc(b.ice.have) + '，只要補這些' : '冰箱用完了'}</small>` : ''}</span><span class="qty">${esc(b.ice ? b.ice.short : addUp(b.qty))}</span></label></li>`).join('') + '</ul>' + (have.length ? '<h3>冰箱有，不用買</h3><ul class="have">' + have.map(b => `<li><b>${esc(b.name)}</b><span class="hint">${esc([b.ice.text ? '要用 ' + b.ice.text : '', b.ice.have ? '冰箱有 ' + b.ice.have : '冰箱有'].filter(Boolean).join('，'))}</span></li>`).join('') + '</ul>' : '') : '<p class="empty">今天沒有要買的菜。</p>');
+  }
+  if (tab === 'boss') desk(old);
+}
+
+function desk(old) {
+  $('confirmBtn').hidden = !old;
+  let h = S.knocks.length ? '<ul class="cards">' + S.knocks.map(g => {
+    const who = g.who.map(w => (w.name || '沒留名字') + ' ' + w.time).join('、');
+    const at = g.dish ? `data-dish="${esc(g.dish)}"` : `data-id="${esc(g.id)}"`;
+    return `<li class="owner-knock"><div><p class="name" style="margin:0">${esc(label(g))} <span class="pill">${g.dish ? g.count + ' 碗' : '許願'}</span></p><p class="hint">${esc(who)}</p></div><div class="stack">${seg('four', [['', '未回覆'], ['ok', '會煮'], ['done', '煮好了'], ['no', '這次不行']], g.status, 'setKnock', at)}<div class="row">${g.dish ? '' : `<button class="btn small" type="button" data-do="wishToDish" ${at} data-k="wd${esc(g.id)}">加入菜單</button>`}<button class="btn line small warn" type="button" data-do="knockDel" ${at} data-k="kd${esc(g.id)}">刪除</button></div></div></li>`;
+  }).join('') + '</ul>' : '<p class="empty">今天還沒有人敲碗。</p>';
+  if (S.past && S.past.length) h += '<details><summary>前幾天的敲碗</summary><ul>' + S.past.map(p => `<li>${esc(dayText(p.day))}　${esc(p.text)}${p.wish ? '（許願）' : ''}　${esc(p.name)}</li>`).join('') + '</ul></details>';
+  paint($('deskKnocks'), h);
+
+  paint($('deskDishes'), S.dishes.length ? '<ul class="cards">' + S.dishes.map(d => {
+    const at = `data-id="${esc(d.id)}"`;
+    return `<li class="dish" ${at} tabindex="0" data-k="row${esc(d.id)}" aria-label="${esc(d.name)}，長按拖曳調整順序，或按上下方向鍵">${pic(d, 'b')}<div><p class="name">${esc(d.name)}${d.ever ? ' ' + rankTag(d.ever.rank) : ''}</p><p class="hint">${esc(d.note)}${d.ever ? (d.note ? '　' : '') + '評分 ' + d.ever.count + ' 次' : ''}</p></div><div class="tools">${seg('', STATE, d.state, 'setState', at)}<div class="row"><button class="btn small line" type="button" data-do="dishEdit" ${at} data-k="de${esc(d.id)}">編輯</button><button class="btn small line warn" type="button" data-do="dishDel" ${at} data-k="dd${esc(d.id)}">刪除</button></div></div></li>`;
+  }).join('') + '</ul>' : '<p class="empty">菜單還是空的。</p>');
+
+  const need = basket(), stock = S.stock || [];
+  const iceTag = b => !b || !b.ice ? '' : b.ice.buy ? `<span class="pill">${b.ice.have ? '還差 ' : '用完了，要買 '}${esc(b.ice.short)}</span>` : '<span class="pill done">不用買</span>';
+  const names = list => list.map(n => `<option value="${esc(n)}"></option>`).join('');
+  paint($('needNames'), names(need.map(b => b.name)));
+  paint($('iceNames'), names(stock.map(r => r.name)));
+  /* 正在打數字時不重畫，免得打到一半的字不見 */
+  const typing = document.activeElement;
+  if (!(typing && typing.classList.contains('num') && $('deskStock').contains(typing) && typing.value !== typing.defaultValue)) {
+    paint($('deskStock'), stock.length ? '<ul class="ice">' + stock.map(r => {
+      const key = nameKey(r.name), b = need.find(x => x.key === key), q = splitQty(r.qty);
+      const like = !b && r.name.length > 1 && need.find(x => x.name.length > 1 && (x.name.indexOf(r.name) >= 0 || r.name.indexOf(x.name) >= 0));
+      const at = `data-id="${esc(r.id)}"`;
+      return `<li><div><b>${esc(r.name)}</b>${b && b.ice.clash && !b.ice.buy ? '<span class="pill">單位不同，先當作夠用</span>' : b ? iceTag(b) : q.n === 0 ? '<span class="pill no">用完了</span>' : ''}${like ? `<span class="hint" style="display:block">清單上寫「${esc(like.name)}」。如果是同一樣，把名稱改成一樣才會扣掉。</span>` : ''}</div><span class="row"><button class="btn line small" type="button" data-do="stockEdit" ${at} data-k="se${esc(r.id)}">改名</button><button class="btn line small warn" type="button" data-do="stockDel" ${at} data-k="sd${esc(r.id)}">刪除</button></span><div class="amt">${stepHtml('stock-' + r.id, q, r.name, r.id)}<span class="hint use">${b ? '今天要用' + (b.ice.text ? ' ' + esc(b.ice.text) : '') : ''}</span></div></li>`;
+    }).join('') + '</ul>' : '<p class="empty">冰箱還沒有登記東西。</p>');
+  }
+
+  const line = it => {
+    const b = need.find(x => x.key === nameKey(it.name)), ice = b.ice, a = amount(it.qty), at = `data-id="${esc(it.id)}"`;
+    const odd = ice && ice.unit && a && !toUnit(a, ice.unit);
+    return `<li class="line-item"><span>${esc(it.name)}　<span class="hint">${esc(ice ? inUnit(it.qty, ice.unit) : it.qty)}${it.bought ? '　已買' : ''}</span> ${iceTag(b)}${odd ? `<button class="btn line small" style="margin-top:6px" type="button" data-do="itemEdit" ${at} data-k="iu${esc(it.id)}">單位和冰箱不同，改成「${esc(ice.unit)}」</button>` : ''}</span><span class="row"><button class="btn line small" type="button" data-do="itemEdit" ${at} data-k="ie${esc(it.id)}">編輯</button><button class="btn line small warn" type="button" data-do="itemDel" ${at} data-k="id${esc(it.id)}">刪除</button></span></li>`;
+  };
+  const known = S.dishes.map(d => d.id);
+  const parts = S.dishes.map(d => [d.name, S.items.filter(it => it.dish === d.id)]).concat([['自己加的', S.items.filter(it => known.indexOf(it.dish) < 0)]]).filter(p => p[1].length);
+  paint($('deskItems'), parts.length ? parts.map(p => `<div class="group"><h3>${esc(p[0])}</h3><ul>${p[1].map(line).join('')}</ul></div>`).join('') : '<p class="empty">清單是空的。</p>');
+}
+
+/* 需要時才載入外部工具 */
+const libs = {};
+const script = src => libs[src] || (libs[src] = new Promise((yes, no) => {
+  const s = document.createElement('script');
+  s.src = src;
+  s.onload = yes;
+  s.onerror = () => { delete libs[src]; s.remove(); no(new Error('load')); };
+  document.head.append(s);
+}));
+/* ---------- 照片：壓縮與去背（都在自己的手機上完成） ---------- */
+const ORT = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';
+const MODEL = 'https://huggingface.co/BritishWerewolf/U-2-Netp/resolve/7112208dbac3a3642496c8d54e2f0f9bb3dc1dc8/onnx/model.onnx';
+let session = null;
+function canvas(w, h) { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
+async function openPhoto(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    await new Promise((yes, no) => { img.onload = yes; img.onerror = () => no(new Error('這個檔案打不開，請換一張照片')); img.src = url; });
+    const k = Math.min(1, 1200 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = canvas(img.naturalWidth * k, img.naturalHeight * k), g = c.getContext('2d');
+    g.fillStyle = '#fff';
+    g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(img, 0, 0, c.width, c.height);
+    return c;
+  } finally { URL.revokeObjectURL(url); }
+}
+function jpeg(c, max) {
+  let q = .84, out;
+  do { out = c.toDataURL('image/jpeg', q).split(',')[1]; q -= .1; } while (out.length > max && q > .3);
+  return out;
+}
+/* 原圖：取中間正方形 */
+function plain(src) {
+  const s = Math.min(src.width, src.height), c = canvas(Math.min(640, s), Math.min(640, s));
+  c.getContext('2d').drawImage(src, (src.width - s) / 2, (src.height - s) / 2, s, s, 0, 0, c.width, c.height);
+  return {jpg: jpeg(c, 170000), mask: '', w: c.width, h: c.height};
+}
+async function findDish(src) {
+  await script(ORT + 'ort.wasm.min.js');
+  if (!session) {
+    ort.env.wasm.wasmPaths = ORT;
+    ort.env.wasm.numThreads = 1;
+    session = await ort.InferenceSession.create(MODEL, {executionProviders: ['wasm']});
+  }
+  const N = 320, c = canvas(N, N), g = c.getContext('2d', {willReadFrequently: true});
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(src, 0, 0, N, N);
+  const px = g.getImageData(0, 0, N, N).data, x = new Float32Array(3 * N * N);
+  let top = 1;
+  for (let i = 0; i < px.length; i++) if (i % 4 < 3 && px[i] > top) top = px[i];
+  const mean = [.485, .456, .406], std = [.229, .224, .225];
+  for (let i = 0; i < N * N; i++) for (let k = 0; k < 3; k++) x[k * N * N + i] = (px[i * 4 + k] / top - mean[k]) / std[k];
+  const out = await session.run({[session.inputNames[0]]: new ort.Tensor('float32', x, [1, 3, N, N])});
+  const m = Float32Array.from(out[session.outputNames[0]].data).slice(0, N * N);
+  let lo = Infinity, hi = -Infinity;
+  for (const v of m) { if (v < lo) lo = v; if (v > hi) hi = v; }
+  for (let i = 0; i < m.length; i++) m[i] = (m[i] - lo) / (hi - lo || 1);
+  /* 只留主要的那一盤，去掉零碎的雜點 */
+  const tag = new Int32Array(N * N), sizes = [0];
+  for (let i = 0; i < m.length; i++) {
+    if (tag[i] || m[i] < .4) continue;
+    const id = sizes.length, stack = [i];
+    let n = 0;
+    tag[i] = id;
+    while (stack.length) {
+      const j = stack.pop(), cx = j % N;
+      n++;
+      for (const t of [cx ? j - 1 : -1, cx < N - 1 ? j + 1 : -1, j - N, j + N]) if (t >= 0 && t < m.length && !tag[t] && m[t] >= .4) { tag[t] = id; stack.push(t); }
+    }
+    sizes.push(n);
+  }
+  const big = Math.max(...sizes);
+  let area = 0;
+  for (let i = 0; i < m.length; i++) {
+    if (tag[i] && sizes[tag[i]] < big * .15) m[i] = 0;
+    if (m[i] > .5) area++;
+  }
+  return {m, N, share: area / (N * N)};
+}
+async function cutout(src) {
+  const {m, N, share} = await findDish(src);
+  if (share < .03 || share > .97) throw new Error('nothing');
+  const small = canvas(N, N), sg = small.getContext('2d'), im = sg.createImageData(N, N);
+  for (let i = 0; i < m.length; i++) { im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = m[i] * 255; im.data[i * 4 + 3] = 255; }
+  sg.putImageData(im, 0, 0);
+  let x0 = N, y0 = N, x1 = 0, y1 = 0;
+  for (let i = 0; i < m.length; i++) if (m[i] > .3) { const x = i % N, y = (i / N) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  const pad = 5;
+  x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(N, x1 + 1 + pad); y1 = Math.min(N, y1 + 1 + pad);
+  const kx = src.width / N, ky = src.height / N, w = (x1 - x0) * kx, h = (y1 - y0) * ky, k = Math.min(1, 680 / Math.max(w, h));
+  const c = canvas(w * k, h * k), g = c.getContext('2d', {willReadFrequently: true});
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(src, x0 * kx, y0 * ky, w, h, 0, 0, c.width, c.height);
+  const mc = canvas(c.width, c.height), mg = mc.getContext('2d', {willReadFrequently: true});
+  mg.imageSmoothingQuality = 'high';
+  mg.drawImage(small, x0, y0, x1 - x0, y1 - y0, 0, 0, mc.width, mc.height);
+  const pd = g.getImageData(0, 0, c.width, c.height), md = mg.getImageData(0, 0, c.width, c.height), sum = [0, 0, 0];
+  let cnt = 0;
+  for (let i = 0; i < md.data.length; i += 4) {
+    let a = (md.data[i] / 255 - .34) / .36;
+    a = a < 0 ? 0 : a > 1 ? 1 : a;
+    a = a * a * (3 - 2 * a) * 255;
+    md.data[i] = md.data[i + 1] = md.data[i + 2] = a;
+    if (a > 200) { cnt++; for (let q = 0; q < 3; q++) sum[q] += pd.data[i + q]; }
+  }
+  /* 背景塗成單色：照片更小，家裡的背景也不會留在檔案裡 */
+  for (let i = 0; i < md.data.length; i += 4) if (md.data[i] === 0) for (let q = 0; q < 3; q++) pd.data[i + q] = sum[q] / (cnt || 1);
+  g.putImageData(pd, 0, 0);
+  mg.putImageData(md, 0, 0);
+  return {jpg: jpeg(c, 170000), mask: jpeg(mc, 60000), w: c.width, h: c.height};
+}
+
+/* ---------- 編輯菜色 ---------- */
+let edit = null;
+function openDish(d, name) {
+  edit = {id: d ? d.id : '', state: d ? d.state : 'today', photo: d ? d.photo : '', shots: null, cut: false, wish: null, job: 0};
+  $('dishTitle').textContent = d ? '編輯菜色' : '新增菜色';
+  $('dName').value = d ? d.name : name || '';
+  $('dNote').value = d ? d.note : '';
+  $('dIng').value = d ? d.ingredients : '';
+  $('dishFile').value = '';
+  $('dishSave').disabled = false;
+  showDish(d);
+  stateSeg();
+  $('dishDlg').showModal();
+}
+/* 沒選新照片時的預覽：有照片就顯示照片，沒有就畫插圖 */
+function showDish(d) {
+  const drawing = !edit.photo;
+  $('cutSeg').hidden = true;
+  $('useArt').hidden = drawing || isArt(edit.photo);
+  $('fileLabel').textContent = drawing || isArt(edit.photo) ? '選照片' : '換照片';
+  $('shotHint').textContent = drawing ? '沒放照片就用這張插圖，會跟著菜名和食材變。選照片會自動壓縮和去背。' : '選照片會自動壓縮和去背';
+  $('shotPic').innerHTML = pic(d && !drawing ? d : {id: 'new', name: $('dName').value.trim(), ingredients: $('dIng').value, photo: ''}, 'e').replace(/^<div class="pic">|<\/div>$/g, '');
+}
+function stateSeg() { $('dState').innerHTML = STATE.map(([v, t]) => `<button type="button" data-do="dState" data-v="${v}" aria-pressed="${v === edit.state}">${t}</button>`).join(''); }
+function showShot() {
+  $('useArt').hidden = false;
+  $('fileLabel').textContent = '換照片';
+  const p = edit.cut ? edit.shots.cut : edit.shots.plain;
+  $('shotPic').innerHTML = photoHtml(p, 'm-new', '新照片');
+  $('cutSeg').hidden = !edit.shots.cut;
+  $('cutSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(!!b.dataset.v === edit.cut)));
+}
+async function takePhoto(file) {
+  if (!file) return;
+  const e = edit, job = ++e.job, live = () => edit === e && e.job === job;
+  $('dishSave').disabled = true;
+  $('shotHint').textContent = '正在壓縮…';
+  try {
+    const src = await openPhoto(file);
+    if (!live()) return;
+    e.shots = {plain: plain(src), cut: null};
+    e.cut = false;
+    showShot();
+    $('shotHint').textContent = session ? '正在去背…' : '正在去背…第一次要先下載去背工具，會久一點';
+    const slow = setTimeout(() => {
+      if (!live() || e.shots.cut) return;
+      $('dishSave').disabled = false;
+      $('shotHint').textContent = '還在去背，可以再等一下，也可以先用原圖儲存';
+    }, 15000);
+    try {
+      const c = await cutout(src);
+      clearTimeout(slow);
+      if (!live()) return;
+      e.shots.cut = c;
+      e.cut = true;
+      showShot();
+      const kb = Math.round((c.jpg.length + c.mask.length) * .75 / 1024);
+      $('shotHint').textContent = '去背完成，' + (file.size > 1048576 ? (file.size / 1048576).toFixed(1) + ' MB' : Math.round(file.size / 1024) + ' KB') + ' 壓成 ' + kb + ' KB';
+    } catch (err) {
+      clearTimeout(slow);
+      if (live()) $('shotHint').textContent = err.message === 'nothing' ? '找不到菜在哪裡，先用原圖。換一張盤子完整入鏡的照片效果會更好。' : '去背工具載入失敗，先用壓縮後的原圖。';
+    }
+  } catch (err) {
+    if (live()) $('shotHint').textContent = err.message;
+  }
+  if (live()) $('dishSave').disabled = false;
+}
+
+let yes = null;
+function ask(title, text, button, go) {
+  $('askTitle').textContent = title;
+  $('askText').textContent = text;
+  $('askYes').textContent = button;
+  yes = go;
+  $('askDlg').showModal();
+}
+
+/* ---------- 長按拖曳，調整菜單順序 ---------- */
+const sortBox = $('deskDishes');
+const holdMs = e => e.pointerType === 'mouse' ? 180 : 380;
+function lift() {
+  const li = drag.li;
+  drag.on = true;
+  drag.from = [...li.parentNode.children].map(x => x.dataset.id).join();
+  li.parentNode.classList.add('sorting');
+  li.classList.add('lift');
+  /* 其他按鈕收起來後列高變矮，把這道菜移回手指下面 */
+  drag.grab = Math.min(drag.y - drag.top, li.offsetHeight / 2);
+  scrollBy(0, li.getBoundingClientRect().top - (drag.y - drag.grab));
+  if (navigator.vibrate) navigator.vibrate(12);
+  follow();
+  drag.loop = requestAnimationFrame(edge);
+}
+function follow() {
+  const li = drag.li, list = li.parentNode, want = drag.y - drag.grab, h = li.offsetHeight;
+  li.style.transform = 'none';
+  for (let p; (p = li.previousElementSibling) && want < p.getBoundingClientRect().top + p.offsetHeight / 2;) list.insertBefore(li, p);
+  for (let n; (n = li.nextElementSibling) && want + h > n.getBoundingClientRect().top + n.offsetHeight / 2;) list.insertBefore(n, li);
+  li.style.transform = 'translateY(' + (want - li.getBoundingClientRect().top) + 'px)';
+}
+/* 拖到畫面上下緣時自動捲動 */
+function edge() {
+  if (!drag || !drag.on) return;
+  const step = drag.y < 120 ? -9 : drag.y > innerHeight - 140 ? 9 : 0;
+  if (step) { scrollBy(0, step); follow(); }
+  drag.loop = requestAnimationFrame(edge);
+}
+function drop(keepIt) {
+  const d = drag;
+  if (!d) return;
+  clearTimeout(d.timer);
+  cancelAnimationFrame(d.loop);
+  drag = null;
+  if (!d.on) return;
+  const ids = [...d.li.parentNode.children].map(x => x.dataset.id);
+  sortBox._html = null;
+  if (keepIt && ids.join() !== d.from) reorder(ids);
+  else render();
+  const li = sortBox.querySelector('[data-id="' + CSS.escape(d.li.dataset.id) + '"]');
+  if (li) li.scrollIntoView({block: 'nearest'});
+}
+function reorder(ids) {
+  S = Object.assign({}, S, {dishes: ids.map(id => S.dishes.find(x => x.id === id)).filter(Boolean)});
+  seen = '';
+  render();
+  act({do: 'orderDishes', ids}, '順序已更新');
+}
+sortBox.addEventListener('pointerdown', e => {
+  const li = e.target.closest('.dish');
+  if (!li || e.button || drag || e.target.closest('button')) return;
+  drag = {li, id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, top: li.getBoundingClientRect().top, on: false, timer: setTimeout(lift, holdMs(e))};
+});
+addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  drag.y = e.clientY;
+  if (drag.on) follow();
+  else if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 10) drop(false);
+});
+addEventListener('pointerup', e => { if (drag && e.pointerId === drag.id) drop(true); });
+addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.id) drop(false); });
+sortBox.addEventListener('touchmove', e => { if (drag && drag.on) e.preventDefault(); }, {passive: false});
+sortBox.addEventListener('contextmenu', e => { if (drag) e.preventDefault(); });
+sortBox.addEventListener('dragstart', e => e.preventDefault());
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && drag) { drop(false); return; }
+  const li = e.target;
+  if (!li.classList || !li.classList.contains('dish') || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+  e.preventDefault();
+  const ids = S.dishes.map(d => d.id), i = ids.indexOf(li.dataset.id), j = i + (e.key === 'ArrowUp' ? -1 : 1);
+  if (j < 0 || j >= ids.length) return;
+  ids.splice(j, 0, ids.splice(i, 1)[0]);
+  reorder(ids);
+});
+
+/* ---------- 按鈕 ---------- */
+function openItem(it, what, title) {
+  if (!it) return;
+  const buying = what === 'saveItem', dish = buying && S.dishes.find(d => d.id === it.dish);
+  const q = splitQty(it.qty), a = amount(it.qty), unit = buying ? iceUnit(it.name) : '', same = unit && a && toUnit(a, unit), odd = !!(unit && a && !same);
+  /* 冰箱有登記的，單位直接帶入冰箱的；換算不了的重量改成 1，請使用者確認 */
+  if (same) q.n = Math.round(same.n * 100) / 100;
+  else if (odd && /^[重量]$/.test(scaleOf(a.unit)[0])) q.n = 1;
+  if (unit) q.unit = unit;
+  $('itemTitle').textContent = title;
+  $('itemEdit').dataset.id = it.id;
+  $('itemEdit').dataset.what = what;
+  $('iName').value = it.name;
+  $('iQtyRow').hidden = !buying;
+  $('stepEdit').innerHTML = stepHtml('edit', q, it.name);
+  $('iNote').hidden = !odd;
+  $('iNote').textContent = odd ? '原本寫 ' + it.qty + '。冰箱用「' + unit + '」，單位已經帶入，數字請確認一下。' : '';
+  $('iRecipeRow').hidden = !dish;
+  $('iRecipe').checked = !!dish && odd;
+  $('iRecipeText').textContent = dish ? '「' + dish.name + '」的食材也一起改，下次就不用再改' : '';
+  $('itemDlg').showModal();
+}
+const nameNow = () => $('who').value.trim();
+const DO = {
+  retry() { $('waitText').textContent = '正在擺桌…'; refresh(); },
+  close(b) { b.closest('dialog').close(); },
+  knock(b) {
+    const id = b.dataset.id, next = JSON.parse(JSON.stringify(S));
+    let g = next.knocks.find(k => k.dish === id);
+    const off = g && g.mine;
+    if (off) { g.mine = false; if (!--g.count) next.knocks = next.knocks.filter(k => k !== g); }
+    else {
+      if (!g) next.knocks.push(g = {id: 'new' + id, dish: id, text: '', status: '', count: 0, mine: false, who: []});
+      g.count++;
+      g.mine = true;
+    }
+    S = next;
+    seen = '';
+    render();
+    const now = document.querySelector('[data-k="' + CSS.escape(b.dataset.k) + '"]');
+    if (now && !off) now.classList.add('tap');
+    act({do: off ? 'unknock' : 'knock', dish: id, name: nameNow()}, off ? '已收回' : '叩叩，闆娘收到了');
+  },
+  rate(b) {
+    const rank = b.dataset.v, next = JSON.parse(JSON.stringify(S)), d = next.dishes.find(x => x.id === b.dataset.id);
+    if (!d) return;
+    const off = d.mine === rank, others = (d.today ? d.today.count : 0) - (d.mine ? 1 : 0);
+    d.mine = off ? '' : rank;
+    if (others > 0) d.today.count = others + (off ? 0 : 1);
+    else d.today = off ? null : {rank, count: 1};
+    S = next;
+    seen = '';
+    render();
+    if (!off && SHOW[rank]) celebrate(d, rank);
+    act({do: 'rate', dish: d.id, rank: off ? '' : rank}, off ? '已收回評分' : SHOW[rank] ? '' : '好，都不要吃，做仙');
+  },
+  unwish(b) { act({do: 'unknock', id: b.dataset.id}, '已收回'); },
+  setKnock(b) { act({do: 'setKnock', dish: b.dataset.dish, id: b.dataset.id, status: b.dataset.v}, '已更新'); },
+  knockDel(b) { ask('刪除這個敲碗？', '刪掉後對方也看不到，無法復原。', '刪除', () => act({do: 'deleteKnock', dish: b.dataset.dish, id: b.dataset.id}, '已刪除')); },
+  wishToDish(b) { const g = S.knocks.find(k => k.id === b.dataset.id); if (g) { openDish(null, g.text.slice(0, 20)); edit.wish = g.id; } },
+  setState(b) { act({do: 'setState', id: b.dataset.id, state: b.dataset.v}, '已更新，對方馬上看得到'); },
+  confirmToday() { act({do: 'confirmToday'}, '好，今天也煮這些'); },
+  dishNew() { openDish(null); },
+  dishEdit(b) { const d = S.dishes.find(x => x.id === b.dataset.id); if (d) openDish(d); },
+  dishDel(b) { const d = S.dishes.find(x => x.id === b.dataset.id); if (d) ask('刪除「' + d.name + '」？', '照片、今天的敲碗和買菜清單裡的食材會一起刪除，無法復原。只是今天不煮的話，改成「今天沒有」就好。', '刪除', () => act({do: 'deleteDish', id: d.id}, '已刪除')); },
+  dState(b) { edit.state = b.dataset.v; stateSeg(); },
+  useArt() { edit.job++; edit.shots = null; edit.photo = ''; $('dishFile').value = ''; $('dishSave').disabled = false; showDish(null); },
+  cut(b) { edit.cut = !!b.dataset.v; showShot(); },
+  bump(b) {
+    const el = b.closest('.step'), q = readStep(el);
+    writeStep(el, {n: Math.max(0, Math.round(((q.n || 0) + Number(b.dataset.by) * jump(q.unit)) * 100) / 100), unit: q.unit, text: ''});
+  },
+  unitAsk(b) {
+    const el = b.closest('.step'), now = el.dataset.unit;
+    unitFor = el.dataset.step;
+    /* 食材裡用的單位排在最前面，方便冰箱用一樣的 */
+    const row = S.stock.find(r => r.id === el.dataset.id), name = row ? row.name : unitFor === 'newStock' ? $('newStock').value : '';
+    const used = S.items.filter(it => name && nameKey(it.name) === nameKey(name)).map(it => amount(it.qty)).filter(a => a && a.unit).map(a => a.unit);
+    $('unitChips').innerHTML = used.concat(UNITS).filter((u, i, all) => all.indexOf(u) === i).map(u => `<button type="button" data-do="unitPick" data-v="${esc(u)}" aria-pressed="${u === now}">${esc(u)}</button>`).join('');
+    $('unitText').value = UNITS.indexOf(now) < 0 ? now : '';
+    $('unitDlg').showModal();
+  },
+  unitPick(b) { setUnit(b.dataset.v); },
+  itemEdit(b) { openItem(S.items.find(x => x.id === b.dataset.id), 'saveItem', '修改品項'); },
+  stockEdit(b) { openItem(S.stock.find(x => x.id === b.dataset.id), 'saveStock', '改冰箱裡的名稱'); },
+  stockDel(b) { endWaiting(b.dataset.id); act({do: 'deleteStock', id: b.dataset.id}, '已刪除，買菜清單也更新了'); },
+  itemDel(b) { act({do: 'deleteItem', id: b.dataset.id}, '已刪除'); },
+  rebuildAsk() { ask('依今日餐點重列？', '會用「今天煮」的菜重新列食材，並清掉所有打勾。自己加的品項會保留。', '重列', () => act({do: 'rebuildItems'}, '已重列')); },
+};
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tab]');
+  if (t) { go(t.dataset.tab); return; }
+  const b = e.target.closest('[data-do]');
+  if (b && !b.disabled) DO[b.dataset.do](b);
+});
+document.addEventListener('change', e => {
+  if (e.target.classList.contains('num')) { const el = e.target.closest('.step'); gently = true; writeStep(el, readStep(el)); gently = false; }
+  if (e.target.dataset.ids) act({do: 'bought', ids: e.target.dataset.ids.split(','), on: e.target.checked});
+  if (e.target.id === 'dishFile') takePhoto(e.target.files[0]);
+  if (e.target.id === 'who') keep.set('name', nameNow());
+});
+let redraw;
+document.addEventListener('input', e => {
+  if (e.target.id === 'newItem') bringUnit();
+  if ((e.target.id !== 'dName' && e.target.id !== 'dIng') || !edit || edit.photo || edit.shots) return;
+  clearTimeout(redraw);
+  redraw = setTimeout(() => { if (!edit.photo && !edit.shots) showDish(null); }, 250);
+});
+/* 買菜的品項在冰箱登記過，就自動帶入冰箱的單位；自己改過單位就不動 */
+function bringUnit() {
+  const el = stepAt('newItem'), name = $('newItem').value.trim(), unit = name && iceUnit(name);
+  if (!el.dataset.own) writeStep(el, Object.assign(readStep(el), {unit: unit || '份'}));
+  $('itemHint').textContent = unit ? '冰箱的' + name + '用「' + unit + '」，單位已經帶入。' : '';
+}
+function onSubmit(id, fn) {
+  $(id).addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button:not([type=button])');
+    if (btn.disabled) return;
+    btn.disabled = true;
+    try { await fn(e.target); } finally { btn.disabled = false; }
+  });
+}
+onSubmit('wishForm', async () => {
+  const text = $('wishText').value.trim();
+  if (!text) { toast('先寫下想吃的菜', true); $('wishText').focus(); return; }
+  if (await act({do: 'wish', text, name: nameNow()}, '許願成功，闆娘看得到')) $('wishText').value = '';
+});
+onSubmit('itemForm', async () => {
+  const name = $('newItem').value.trim();
+  if (!name) { toast('請填品項', true); $('newItem').focus(); return; }
+  if (await act({do: 'saveItem', item: {name, qty: qtyText(readStep(stepAt('newItem')))}}, '已加入')) { $('newItem').value = ''; freshStep('stepNewItem', 'newItem', '要買的'); bringUnit(); $('newItem').focus(); }
+});
+onSubmit('stockForm', async () => {
+  const name = $('newStock').value.trim();
+  if (!name) { toast('請填品項', true); $('newStock').focus(); return; }
+  if (await act({do: 'saveStock', item: {name, qty: qtyText(readStep(stepAt('newStock')))}}, '已放進冰箱')) { $('newStock').value = ''; freshStep('stepNewStock', 'newStock', '冰箱裡的'); $('newStock').focus(); }
+});
+onSubmit('itemEdit', async f => {
+  const what = f.dataset.what, id = f.dataset.id, row = what === 'saveStock' && S.stock.find(r => r.id === id);
+  if (row) saveWaiting(id);
+  const qty = row ? row.qty : qtyText(readStep(stepAt('edit')));
+  if (await act({do: what, item: {id, name: $('iName').value, qty}, recipe: what === 'saveItem' && $('iRecipe').checked}, '已更新')) $('itemDlg').close();
+});
+onSubmit('unitForm', async () => {
+  const unit = $('unitText').value.normalize('NFKC').replace(/[\d\s]/g, ''), a = unit && amount('1' + unit);
+  if (!unit) { toast('請填單位，或點上面的選項', true); $('unitText').focus(); return; }
+  if (!a || a.unit !== unit) { toast('這個單位看不懂，換個寫法試試', true); $('unitText').focus(); return; }
+  setUnit(unit);
+});
+onSubmit('askForm', async () => { $('askDlg').close(); if (yes) { const go = yes; yes = null; await go(); } });
+onSubmit('dishForm', async () => {
+  const e = edit, dish = {id: e.id, name: $('dName').value.trim(), note: $('dNote').value, state: e.state, ingredients: $('dIng').value};
+  if (!dish.name) { toast('請填菜名', true); $('dName').focus(); return; }
+  if (e.shots) dish.newPhoto = e.cut ? e.shots.cut : e.shots.plain;
+  else if (!e.photo) dish.clearPhoto = true;
+  if (!await act({do: 'saveDish', dish}, '已儲存，對方馬上看得到')) return;
+  if (e.wish) act({do: 'setKnock', id: e.wish, status: 'ok'});
+  $('dishDlg').close();
+});
+
+function go(t) {
+  tab = $('v-' + t) && t !== 'wait' ? t : 'today';
+  render();
+  scrollTo(0, 0);
+  refresh();
+}
+$('who').value = keep.get('name') || '';
+/* 「美味」的字型先載好，特效出現時才不會慢半拍 */
+if (document.fonts) document.fonts.load("900 40px 'Noto Serif TC'", '美味Delicious').catch(() => {});
+freshStep('stepNewStock', 'newStock', '冰箱裡的');
+freshStep('stepNewItem', 'newItem', '要買的');
+if (window.google && google.script && google.script.url) google.script.url.getLocation(l => { if (l.hash) go(l.hash); });
+else if (location.hash) tab = location.hash.slice(1);
+refresh();
+setInterval(() => { if (!document.hidden && !busy) refresh(); }, 20000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+}
+</script>
+</body>
+</html>
