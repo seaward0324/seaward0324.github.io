@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>需要密碼</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f1ec;color:#2b2622;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7}
 main{width:min(22rem,calc(100% - 3rem));text-align:center}
@@ -83,6 +84,9 @@ button[disabled]{opacity:.6}
       } catch {}
       return realFetch(input, init);
     };
+    // 圖示是放在密碼外面的：帶到解開後的頁面，手機「加入主畫面」時才拿得到。
+    const icons = [...document.querySelectorAll('link[rel="apple-touch-icon"],link[rel="icon"]')].map((l) => '<link rel="' + l.rel + '" href="' + l.href + '">').join('');
+    if (icons) html = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, (m) => m + icons) : icons + html;
     document.open(); document.write(html); document.close();
   }
 
