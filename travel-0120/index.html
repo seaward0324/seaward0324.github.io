@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>需要密碼</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f1ec;color:#2b2622;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7}
+main{width:min(22rem,calc(100% - 3rem));text-align:center}
+h1{font-size:1.25rem;margin:0 0 .4rem}
+p{margin:0 0 1.2rem;color:#6b625a;font-size:.95rem}
+input[type=password],input[type=text]{box-sizing:border-box;width:100%;font:inherit;font-size:1.05rem;padding:.7rem 1rem;border:1px solid #cfc6bb;border-radius:.8rem;background:#fff;color:inherit}
+label{display:flex;align-items:center;justify-content:center;gap:.5rem;margin:.9rem 0;color:#6b625a;font-size:.92rem}
+button{width:100%;font:inherit;font-size:1.05rem;padding:.7rem;border:0;border-radius:.8rem;background:#8a4b2a;color:#fff;cursor:pointer}
+button[disabled]{opacity:.6}
+#msg{min-height:1.7em;margin-top:.8rem;color:#a3321f;font-size:.92rem}
+:focus-visible{outline:3px solid #8a4b2a;outline-offset:2px}
+@media (prefers-color-scheme:dark){body{background:#1e1b18;color:#efe9e1}p,label{color:#b3a99e}input[type=password],input[type=text]{background:#2a2622;border-color:#4a433c}#msg{color:#f0907c}}
+</style>
+</head>
+<body>
+<main>
+  <h1>這個頁面需要密碼</h1>
+  <p>請輸入分享的人給你的密碼。</p>
+  <form id="f" hidden>
+    <input id="pw" type="password" autocomplete="current-password" aria-label="密碼" placeholder="密碼" required>
+    <label><input id="keep" type="checkbox" checked> 在這台裝置記住，下次不用再輸入</label>
+    <button id="go" type="submit">打開</button>
+  </form>
+  <div id="msg" role="alert">讀取中…</div>
+</main>
+<script>
+(async () => {
+  const ITER = 600000;
+  const $ = (id) => document.getElementById(id);
+  const say = (t) => { $('msg').textContent = t; };
+  const b64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+  const un64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const SLOT = 'tbx-key:' + location.pathname;
+  const store = { get() { try { return JSON.parse(localStorage.getItem(SLOT)); } catch { return null; } },
+    set(v) { try { localStorage.setItem(SLOT, JSON.stringify(v)); } catch {} }, drop() { try { localStorage.removeItem(SLOT); } catch {} } };
+
+  if (!window.crypto || !crypto.subtle) return say('這個瀏覽器太舊，或網址不是 https 開頭，沒辦法打開。請換一個瀏覽器試試。');
+  let blob;
+  try {
+    const r = await fetch('data.bin', { cache: 'no-cache' });
+    if (!r.ok) throw 0;
+    blob = new Uint8Array(await r.arrayBuffer());
+    if (blob.length < 48 || String.fromCharCode(blob[0], blob[1], blob[2], blob[3]) !== 'TBX1') throw 0;
+  } catch { return say('內容讀不到，可能是網路不穩，或這個頁面已經取消分享。'); }
+  const salt = blob.subarray(4, 20), iv = blob.subarray(20, 32), body = blob.subarray(32);
+  const open = async (key) => new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, body));
+  const importKey = (raw) => crypto.subtle.importKey('raw', raw, 'AES-GCM', true, ['decrypt']);
+
+  function show(plain) {
+    const dv = new DataView(plain.buffer, plain.byteOffset, plain.byteLength);
+    const hlen = dv.getUint32(0);
+    const list = JSON.parse(new TextDecoder().decode(plain.subarray(4, 4 + hlen)));
+    const urls = {};
+    let off = 4 + hlen, html = '';
+    for (const [p, size, type] of list) {
+      const bytes = plain.subarray(off, off + size); off += size;
+      if (p === 'index.html') html = new TextDecoder().decode(bytes);
+      else urls[p] = URL.createObjectURL(new Blob([bytes], { type }));
+    }
+    // 頁面裡用引號或 url() 寫死的相對路徑（圖片、子頁面、資料檔）直接換成解開後的內容。
+    const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    for (const p of Object.keys(urls).sort((a, b) => b.length - a.length)) {
+      const enc = encodeURI(p);
+      const alt = enc === p ? esc(p) : esc(p) + '|' + esc(enc);
+      html = html.replace(new RegExp('(["\'`(])(?:\\./)?(?:' + alt + ')(["\'`)?#])', 'g'), (m, a, b) => a + urls[p] + b);
+    }
+    // 程式自己組出來的相對路徑，在 fetch 時補救。
+    const base = location.pathname.replace(/[^/]*$/, ''), realFetch = window.fetch.bind(window);
+    window.fetch = (input, init) => {
+      try {
+        const u = new URL(typeof input === 'string' ? input : input.url, location.href);
+        if (u.origin === location.origin && u.pathname.startsWith(base)) {
+          const hit = urls[decodeURIComponent(u.pathname.slice(base.length))];
+          if (hit) return realFetch(hit, init);
+        }
+      } catch {}
+      return realFetch(input, init);
+    };
+    document.open(); document.write(html); document.close();
+  }
+
+  const saved = store.get();
+  if (saved && saved.salt === b64(salt)) {
+    try { return show(await open(await importKey(un64(saved.key)))); } catch { store.drop(); }
+  }
+  say(''); $('f').hidden = false; $('pw').focus();
+  $('f').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('go').disabled = true; say('確認中…');
+    try {
+      const material = await crypto.subtle.importKey('raw', new TextEncoder().encode($('pw').value), 'PBKDF2', false, ['deriveBits']);
+      const raw = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: ITER, hash: 'SHA-256' }, material, 256));
+      const plain = await open(await importKey(raw));
+      if ($('keep').checked) store.set({ salt: b64(salt), key: b64(raw) });
+      show(plain);
+    } catch {
+      $('go').disabled = false; say('密碼不對，請再試一次。'); $('pw').select();
+    }
+  });
+})();
+</script>
+</body>
+</html>
